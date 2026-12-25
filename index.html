@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>3 Game Mẫu Cho Bé 9–12 Tuổi</title>
+<title>10 Game Mẫu Cho Bé 9–12 Tuổi — Chọn 3 Game Để Học</title>
+<meta name="description" content="Thư viện 10 game mẫu chơi thử cho bé 9–12 tuổi. Bé chơi thử, chọn 3 game yêu thích để tự làm trong khóa học 6 buổi." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -89,7 +90,7 @@
   .game-nav a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 6px;
     background:#fff;border:2px solid var(--line);border-radius:999px;color:var(--blue-deep);font-weight:700;
     text-decoration:none;font-size:.98rem;text-align:center}
-  .game-nav a .n{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;
+  .game-nav a .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 5px;flex:none;border-radius:999px;
     background:var(--orange);color:#fff;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:.95rem}
   .nav-short{display:none}
   .sound-btn{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;
@@ -239,6 +240,108 @@
   .copy-feedback{position:relative;z-index:1;margin-top:12px;font-weight:600;color:#ffe1b8;min-height:1.4em}
   footer{padding:0 0 34px;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6}
 
+  /* ---------- Library & pick-3 ---------- */
+  .library{margin:34px 0 4px;scroll-margin-top:84px}
+  .library h2{font-size:clamp(1.5rem,3.6vw,2rem);color:var(--blue-deep);margin:0 0 6px}
+  .library>p{color:var(--muted);line-height:1.65;margin:0 0 16px;max-width:46rem}
+  .select-summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);
+    border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:18px}
+  .select-summary .count{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.25rem;color:var(--blue-deep)}
+  .select-summary .count b{color:var(--orange-deep)}
+  .sel-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:180px}
+  .sel-chip{background:#e9f9f1;border:1.5px solid #9fe3c4;color:#067a52;font-weight:700;border-radius:999px;
+    padding:6px 12px;font-size:.92rem;display:inline-flex;gap:7px;align-items:center}
+  .sel-chip button{border:0;background:transparent;color:#067a52;font-weight:800;padding:0 2px;min-height:0;line-height:1}
+  .sel-empty{color:var(--muted);font-size:.95rem}
+  .select-msg{width:100%;font-weight:600;color:var(--orange-deep);min-height:1.35em}
+  .select-msg.ok{color:var(--good)}
+  .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+  .lib-card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:8px}
+  .lib-card.picked{border-color:var(--good);box-shadow:0 0 0 3px rgba(14,159,110,.22),var(--shadow)}
+  .lib-top{display:flex;align-items:center;gap:10px}
+  .lib-num{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;background:linear-gradient(160deg,#ff8c2e,var(--orange-deep))}
+  .lib-card.picked .lib-num{background:linear-gradient(160deg,#17c184,var(--good))}
+  .lib-icon{width:44px;height:44px;flex:none}
+  .lib-icon svg{width:100%;height:100%;display:block}
+  .lib-card h3{margin:0;font-size:1.12rem;color:var(--blue-deep);line-height:1.25}
+  .lib-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55;flex:1}
+  .lib-actions{display:flex;gap:8px}
+  .lib-actions .btn{flex:1;padding:10px 8px;font-size:.92rem}
+  .pick-btn{border:2px solid var(--orange);background:#fff7ef;color:var(--orange-deep);border-radius:999px;
+    padding:10px 18px;font-weight:800}
+  .pick-btn[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+  .pick-btn:active{transform:scale(.97)}
+  .win-banner.lose{background:linear-gradient(120deg,#b51745,#e85d04)}
+
+  /* ---------- Canvas games ---------- */
+  .stage{position:relative;max-width:680px;margin:0 auto;border-radius:18px;overflow:hidden;
+    border:4px solid var(--blue-deep);background:#eaf5ff;user-select:none;-webkit-user-select:none}
+  canvas.game-canvas{display:block;width:100%;height:auto;touch-action:none}
+  .controls-row{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  .ctl-btn{width:68px;height:68px;border:0;border-radius:20px;background:linear-gradient(180deg,#1b74e4,var(--blue));
+    color:#fff;font-size:1.6rem;display:grid;place-items:center;box-shadow:0 6px 14px rgba(10,86,196,.35);touch-action:none}
+  .ctl-btn:active{transform:scale(.94);background:linear-gradient(180deg,#ff8c2e,var(--orange-deep))}
+  .ctl-wide{width:auto;padding:0 30px;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.15rem}
+  .game-hint{text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6;margin:12px auto 0;max-width:40rem}
+
+  /* ---------- Penalty ---------- */
+  .penalty-stage{position:relative;max-width:680px;margin:0 auto;border-radius:18px;overflow:hidden;
+    border:4px solid var(--blue-deep);aspect-ratio:16/10.5;
+    background:linear-gradient(180deg,#7cc7f7 0 34%,#58b368 34% 100%);user-select:none;-webkit-user-select:none}
+  .penalty-stage::after{content:"";position:absolute;left:50%;bottom:6%;width:34%;height:9%;
+    border:3px solid rgba(255,255,255,.75);border-bottom:0;border-radius:999px 999px 0 0;transform:translateX(-50%)}
+  .goal{position:absolute;left:9%;right:9%;top:7%;height:56%;border:7px solid #fff;border-bottom-width:4px;border-radius:6px;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 2px,transparent 2px 22px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,transparent 2px 22px),
+      rgba(10,60,120,.22)}
+  .goal-zones{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);z-index:4}
+  .goal-zones button{background:transparent;border:2px dashed transparent;border-radius:8px;min-height:0;padding:0}
+  .goal-zones button:hover,.goal-zones button:focus-visible{border-color:var(--yellow);background:rgba(255,183,3,.22)}
+  .keeper{position:absolute;left:50%;top:16%;width:17%;z-index:3;transform:translateX(-50%);
+    transition:left .45s cubic-bezier(.3,.8,.4,1),top .45s cubic-bezier(.3,.8,.4,1),transform .45s}
+  .keeper svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 5px rgba(0,60,30,.35))}
+  .pen-ball{position:absolute;left:50%;top:86%;width:9%;aspect-ratio:1;z-index:5;transform:translate(-50%,-50%);
+    transition:left .45s cubic-bezier(.3,.8,.4,1),top .45s cubic-bezier(.3,.8,.4,1),width .45s}
+  .pen-ball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 5px rgba(0,60,30,.4))}
+  .pen-result{position:absolute;left:50%;top:70%;transform:translateX(-50%);z-index:6;pointer-events:none;
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:clamp(1.5rem,5vw,2.4rem);
+    color:#fff;text-shadow:0 3px 0 rgba(7,58,134,.55);white-space:nowrap}
+
+  /* ---------- Whack-a-mole ---------- */
+  .whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:520px;margin:0 auto;
+    background:linear-gradient(180deg,#8fd18b,#58b368);border:4px solid #2e7d4f;border-radius:20px;padding:20px 16px}
+  .hole{position:relative;aspect-ratio:1.25;border:0;background:transparent;padding:0;overflow:hidden;border-radius:14px}
+  .hole::before{content:"";position:absolute;left:6%;right:6%;bottom:4%;height:34%;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 40%,#4a2f18 0 55%,#7a5230 78%,#9a6b40 100%);z-index:1}
+  .hole .mole{position:absolute;left:50%;bottom:12%;width:64%;transform:translate(-50%,115%);
+    transition:transform .16s ease;z-index:2;pointer-events:none}
+  .hole .mole svg{width:100%;height:auto;display:block}
+  .hole.up .mole{transform:translate(-50%,6%)}
+  .hole.hit .mole{transform:translate(-50%,115%)}
+  .hole .plus{position:absolute;left:50%;top:2%;transform:translateX(-50%);z-index:3;pointer-events:none;
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;color:#fff;font-size:1.15rem;
+    text-shadow:0 2px 0 rgba(7,58,134,.6);opacity:0}
+  .hole.hit .plus{animation:floatUp .6s ease}
+  @keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px)}}
+
+  /* ---------- Quiz ---------- */
+  .quiz-box{max-width:640px;margin:0 auto;background:#f6faff;border:2px solid var(--line);border-radius:20px;padding:22px}
+  .quiz-progress{height:12px;border-radius:999px;background:#dceeff;overflow:hidden;margin-bottom:16px}
+  .quiz-progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--orange));transition:width .3s}
+  .quiz-q{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);
+    color:var(--blue-deep);text-align:center;margin:4px 0 18px;line-height:1.2}
+  .quiz-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .quiz-answers button{border:3px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.45rem;color:var(--blue-deep)}
+  .quiz-answers button:active{transform:scale(.97)}
+  .quiz-answers button.correct{background:#e9f9f1;border-color:var(--good);color:#067a52}
+  .quiz-answers button.wrong{background:#ffeef4;border-color:#ef476f;color:#b51745}
+  .quiz-answers button:disabled{opacity:1}
+  .quiz-feedback{text-align:center;font-weight:700;min-height:1.6em;margin-top:14px;color:var(--blue-deep)}
+
   @media (max-width:860px){
     .hero-inner{grid-template-columns:1fr;padding:34px 0 44px}
     .hero-visual{max-width:440px}
@@ -258,6 +361,18 @@
     .dpad{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px)}
     .preview{width:96px}
     .cta{padding:26px 20px}
+    .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .lib-card{padding:13px}
+    .lib-actions{flex-direction:column}
+    .lib-icon{width:36px;height:36px}
+    .whack-grid{gap:8px;padding:14px 10px}
+    .quiz-box{padding:16px 14px}
+    .quiz-answers{gap:9px}
+    .quiz-answers button{font-size:1.25rem;padding:13px 6px}
+    .ctl-btn{width:62px;height:62px}
+    .ctl-wide{width:auto;padding:0 34px}
+    .keeper{width:20%}
+    .pen-ball{width:11%}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -386,12 +501,12 @@
 <header class="hero">
   <div class="wrap hero-inner">
     <div>
-      <span class="hero-badge"><span class="dot"></span> 3 game mẫu chơi thử ngay trên trang này</span>
+      <span class="hero-badge"><span class="dot"></span> Thư viện 10 game mẫu chơi thử ngay trên trang này</span>
       <h1>Con mê game?<br/>Cho con <span class="hl">tự làm game</span> đầu tiên!</h1>
-      <p class="lead">Dành cho bé <b>9–12 tuổi</b> chưa cần biết lập trình. Bé tự kéo thả, tính điểm, tạo cấp độ và sửa lỗi để làm ra 3 game của chính mình — thay vì chỉ chơi game của người khác.</p>
+      <p class="lead">Dành cho bé <b>9–12 tuổi</b> chưa cần biết lập trình. Bé chơi thử cả <b>10 game mẫu</b>, chọn <b>3 game yêu thích nhất</b> để tự kéo thả, tính điểm, tạo cấp độ và sửa lỗi — làm ra game của chính mình thay vì chỉ chơi game của người khác.</p>
       <div class="hero-cta">
-        <a class="btn btn-orange" href="#game-memory">Chơi thử 3 game mẫu</a>
-        <a class="btn btn-ghost" href="#dang-ky">Đăng ký khóa 6 buổi</a>
+        <a class="btn btn-orange" href="#thu-vien">Chơi thử 10 game mẫu</a>
+        <a class="btn btn-ghost" href="#dang-ky">Chọn 3 game &amp; đăng ký</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -417,8 +532,8 @@
         <div class="mc-title">Ghép hình puzzle</div>
       </div>
       <div class="mini-card mini-course">
-        <div class="big">6 buổi</div>
-        <div class="small">tự làm 3 game<br/>của chính mình</div>
+        <div class="big">10 game</div>
+        <div class="small">chọn 3 game yêu thích<br/>học trong 6 buổi</div>
       </div>
     </div>
   </div>
@@ -428,16 +543,16 @@
   <div class="info-strip">
     <div class="info-item"><div class="num">9–12 <span>tuổi</span></div><div class="lbl">Độ tuổi phù hợp nhất để bắt đầu</div></div>
     <div class="info-item"><div class="num">6 <span>buổi</span></div><div class="lbl">Mỗi buổi 60–75 phút, học 1 kèm 1 hoặc nhóm nhỏ</div></div>
-    <div class="info-item"><div class="num">3 <span>game</span></div><div class="lbl">Sản phẩm hoàn chỉnh bé tự làm và trình diễn</div></div>
+    <div class="info-item"><div class="num">10 <span>game mẫu</span></div><div class="lbl">Bé chơi thử rồi chọn 3 game để tự làm và trình diễn</div></div>
     <div class="info-item"><div class="num">0 <span>kinh nghiệm</span></div><div class="lbl">Chưa cần biết lập trình, bắt đầu từ kéo thả khối lệnh</div></div>
   </div>
 </div>
 
 <nav class="game-nav" aria-label="Chọn game mẫu">
   <div class="wrap">
-    <a href="#game-memory"><span class="n">1</span><span class="nav-full">Lật thẻ trí nhớ</span><span class="nav-short">Lật thẻ</span></a>
-    <a href="#game-maze"><span class="n">2</span><span class="nav-full">Mê cung về đích</span><span class="nav-short">Mê cung</span></a>
-    <a href="#game-puzzle"><span class="n">3</span><span class="nav-full">Ghép hình puzzle</span><span class="nav-short">Puzzle</span></a>
+    <a href="#thu-vien"><span class="n">10</span><span class="nav-full">Thư viện 10 game</span><span class="nav-short">10 game</span></a>
+    <a href="#thu-vien"><span class="n">✓</span><span class="nav-full">Đã chọn <span id="navPickCount">0/3</span> game</span><span class="nav-short">Chọn <span id="navPickCountShort">0/3</span></span></a>
+    <a href="#dang-ky"><span class="n">★</span><span class="nav-full">Đăng ký khóa 6 buổi</span><span class="nav-short">Đăng ký</span></a>
     <button class="sound-btn" id="soundToggle" aria-pressed="true" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/>
@@ -448,6 +563,80 @@
 </nav>
 
 <main class="wrap">
+
+  <!-- ===== Library: pick 3 of 10 ===== -->
+  <section class="library" id="thu-vien">
+    <h2>Thư viện 10 game mẫu — bé chọn 3 game để học</h2>
+    <p>Bé chơi thử cả 10 game ngay trên trang này, rồi bấm <b>“Chọn học”</b> ở <b>đúng 3 game</b> mình thích nhất. Trong khóa 6 buổi, bé sẽ tự làm 3 game đã chọn và trình diễn cho ba mẹ vào buổi cuối. Muốn đổi ý, chỉ cần bấm bỏ chọn rồi chọn game khác.</p>
+    <div class="select-summary" aria-live="polite">
+      <div class="count">Đã chọn <b id="selCount">0/3</b> game</div>
+      <div class="sel-chips" id="selChips"><span class="sel-empty">Chưa chọn game nào — bé thích game nào nhất?</span></div>
+      <a class="btn btn-orange btn-sm" href="#dang-ky" id="selGoRegister">Tới phần đăng ký</a>
+      <div class="select-msg" id="selMsg"></div>
+    </div>
+    <div class="lib-grid" id="libGrid">
+      <article class="lib-card" data-game="memory">
+        <div class="lib-top"><span class="lib-num">1</span><span class="lib-icon"><svg><use href="#icon-star"/></svg></span></div>
+        <h3>Lật thẻ trí nhớ</h3>
+        <p>Trí nhớ &amp; logic — lật thẻ tìm 6 cặp giống nhau, đếm lượt và thời gian.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-memory">Chơi thử</a><button class="pick-btn" type="button" data-pick="memory" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="maze">
+        <div class="lib-top"><span class="lib-num">2</span><span class="lib-icon"><svg viewBox="0 0 64 64"><path d="M8 56V14h22v18h18V14h8" fill="none" stroke="#0a56c4" stroke-width="8" stroke-linecap="round"/><circle cx="8" cy="56" r="6" fill="#ff7a1a"/></svg></span></div>
+        <h3>Mê cung về đích</h3>
+        <p>Phiêu lưu — đưa robot nhặt chìa khóa, mở cửa và thu thập xu.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-maze">Chơi thử</a><button class="pick-btn" type="button" data-pick="maze" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="puzzle">
+        <div class="lib-top"><span class="lib-num">3</span><span class="lib-icon"><svg viewBox="0 0 300 300"><use href="#puzzle-art"/></svg></span></div>
+        <h3>Ghép hình puzzle</h3>
+        <p>Kéo thả &amp; quan sát — ghép 9 mảnh thành bức tranh hoàn chỉnh.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-puzzle">Chơi thử</a><button class="pick-btn" type="button" data-pick="puzzle" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="race">
+        <div class="lib-top"><span class="lib-num">4</span><span class="lib-icon"><svg><use href="#icon-car"/></svg></span></div>
+        <h3>Đua xe né vật cản</h3>
+        <p>Tốc độ &amp; phản xạ — lái xe né chướng ngại, càng đi xa càng nhanh.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-race">Chơi thử</a><button class="pick-btn" type="button" data-pick="race" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="penalty">
+        <div class="lib-top"><span class="lib-num">5</span><span class="lib-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#fff" stroke="#12315e" stroke-width="3"/><path d="M32 20l10 8-4 12H26l-4-12z" fill="#12315e"/><path d="M32 20V7M42 28l12-4M38 40l8 10M26 40l-8 10M22 28L10 24" stroke="#12315e" stroke-width="3"/></svg></span></div>
+        <h3>Sút penalty</h3>
+        <p>Thể thao — chọn góc sút đánh bại thủ môn trong 5 lượt đá.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-penalty">Chơi thử</a><button class="pick-btn" type="button" data-pick="penalty" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="jump">
+        <div class="lib-top"><span class="lib-num">6</span><span class="lib-icon"><svg><use href="#icon-rocket"/></svg></span></div>
+        <h3>Nhảy ăn xu</h3>
+        <p>Nhảy &amp; né chướng ngại — nhảy qua đá, ăn xu vàng trên đường chạy.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-jump">Chơi thử</a><button class="pick-btn" type="button" data-pick="jump" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="fruit">
+        <div class="lib-top"><span class="lib-num">7</span><span class="lib-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="20" fill="#ef476f"/><path d="M32 20c0-8 6-12 14-12 0 9-6 13-14 12z" fill="#2e8b57"/><path d="M32 20c0-5-2-8-5-10" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="5" ry="8" fill="#fff" opacity=".5"/></svg></span></div>
+        <h3>Hứng trái cây</h3>
+        <p>Khéo tay — di chuyển giỏ hứng táo, cam, dâu và tránh bom.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-fruit">Chơi thử</a><button class="pick-btn" type="button" data-pick="fruit" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="whack">
+        <div class="lib-top"><span class="lib-num">8</span><span class="lib-icon"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="54" rx="26" ry="8" fill="#7a5230"/><circle cx="32" cy="32" r="20" fill="#b08968"/><circle cx="17" cy="18" r="7" fill="#b08968"/><circle cx="47" cy="18" r="7" fill="#b08968"/><circle cx="17" cy="18" r="3.4" fill="#e8c39e"/><circle cx="47" cy="18" r="3.4" fill="#e8c39e"/><circle cx="25" cy="30" r="3" fill="#12315e"/><circle cx="39" cy="30" r="3" fill="#12315e"/><ellipse cx="32" cy="39" rx="6" ry="4.4" fill="#e8c39e"/><circle cx="32" cy="37" r="2.6" fill="#ef476f"/></svg></span></div>
+        <h3>Đập chuột</h3>
+        <p>Phản xạ nhanh — chuột chũi ngoi lên ở đâu, chạm đúng ở đó.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-whack">Chơi thử</a><button class="pick-btn" type="button" data-pick="whack" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="quiz">
+        <div class="lib-top"><span class="lib-num">9</span><span class="lib-icon"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="10" fill="#0a56c4"/><text x="32" y="44" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#ffb703">7×8</text></svg></span></div>
+        <h3>Quiz toán nhanh</h3>
+        <p>Tư duy toán — trả lời 10 câu cộng, trừ, nhân thật nhanh và đúng.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-quiz">Chơi thử</a><button class="pick-btn" type="button" data-pick="quiz" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+      <article class="lib-card" data-game="garden">
+        <div class="lib-top"><span class="lib-num">10</span><span class="lib-icon"><svg viewBox="0 0 64 64"><path d="M32 56V34" stroke="#2e8b57" stroke-width="5" stroke-linecap="round"/><path d="M32 36C32 24 24 16 10 16c0 14 8 21 22 20z" fill="#58b368"/><path d="M32 30c0-12 8-18 22-18 0 13-8 19-22 18z" fill="#3aa76d"/><ellipse cx="32" cy="58" rx="22" ry="5" fill="#7a5230"/></svg></span></div>
+        <h3>Bảo vệ khu vườn</h3>
+        <p>Chiến thuật — đuổi sâu bọ trước khi chúng ăn hết cây trong vườn.</p>
+        <div class="lib-actions"><a class="btn btn-soft" href="#game-garden">Chơi thử</a><button class="pick-btn" type="button" data-pick="garden" aria-pressed="false">＋ Chọn học</button></div>
+      </article>
+    </div>
+  </section>
 
   <!-- ===== Game 1: Memory ===== -->
   <section class="game" id="game-memory">
@@ -469,6 +658,7 @@
         <div class="stat"><span class="k">Số lượt</span><span class="v" id="memMoves">0</span></div>
         <div class="stat"><span class="k">Thời gian</span><span class="v" id="memTime">0:00</span></div>
         <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="memory" aria-pressed="false">＋ Chọn học game này</button>
         <button class="btn btn-orange btn-sm" id="memReset" type="button">↻ Chơi lại</button>
       </div>
       <div class="memory-grid" id="memoryGrid" role="group" aria-label="Bảng thẻ trí nhớ 12 thẻ"></div>
@@ -502,6 +692,7 @@
         <div class="stat"><span class="k">Số bước</span><span class="v" id="mazeSteps">0</span></div>
         <div class="stat"><span class="k">Thời gian</span><span class="v" id="mazeTime">0:00</span></div>
         <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="maze" aria-pressed="false">＋ Chọn học game này</button>
         <button class="btn btn-orange btn-sm" id="mazeReset" type="button">↻ Chơi lại</button>
       </div>
       <div class="maze-layout">
@@ -555,6 +746,7 @@
         <div class="stat"><span class="k">Lượt đặt</span><span class="v" id="puzMoves">0</span></div>
         <div class="stat"><span class="k">Thời gian</span><span class="v" id="puzTime">0:00</span></div>
         <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="puzzle" aria-pressed="false">＋ Chọn học game này</button>
         <button class="btn btn-orange btn-sm" id="puzReset" type="button">↻ Xáo trộn &amp; chơi lại</button>
       </div>
       <div class="puzzle-layout">
@@ -580,25 +772,311 @@
     </div>
   </section>
 
+  <!-- ===== Game 4: Race ===== -->
+  <section class="game" id="game-race">
+    <div class="game-card" id="raceCard">
+      <div class="game-head">
+        <div class="game-num">4</div>
+        <div>
+          <h2>Đua xe né vật cản</h2>
+          <p>Bấm <b>Bắt đầu đua</b>, lái xe sang trái/phải để né cọc tiêu và xe ngược chiều. Va chạm mất 1 mạng — bé có <b>3 mạng</b>, đi càng xa điểm càng cao và xe càng nhanh!</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> chuyển động liên tục</span>
+        <span class="skill">Sinh vật cản ngẫu nhiên</span>
+        <span class="skill">Va chạm &amp; mạng sống</span>
+        <span class="skill">Tăng độ khó theo điểm</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Điểm</span><span class="v" id="raceScore">0</span></div>
+        <div class="stat"><span class="k">Mạng</span><span class="v" id="raceLives">♥♥♥</span></div>
+        <div class="stat"><span class="k">Tốc độ</span><span class="v" id="raceSpeed">1</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="race" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="raceStart" type="button">▶ Bắt đầu đua</button>
+      </div>
+      <div class="stage">
+        <canvas class="game-canvas" id="raceCanvas" width="640" height="440" tabindex="0"
+          aria-label="Đường đua. Bấm vào đây rồi dùng phím mũi tên trái phải hoặc A D để lái xe."></canvas>
+      </div>
+      <div class="controls-row">
+        <button class="ctl-btn" id="raceLeft" type="button" aria-label="Lái sang trái">◀</button>
+        <button class="ctl-btn" id="raceRight" type="button" aria-label="Lái sang phải">▶</button>
+      </div>
+      <p class="game-hint">Điện thoại: giữ nút ◀ ▶ hoặc kéo ngón tay trên đường đua. Máy tính: phím <kbd>←</kbd><kbd>→</kbd> hoặc <kbd>A</kbd><kbd>D</kbd> sau khi bấm vào đường đua.</p>
+      <div class="win-banner lose" id="raceEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b id="raceEndTitle">Hết mạng rồi!</b><span id="raceEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="raceAgain" type="button">Đua lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 5: Penalty ===== -->
+  <section class="game" id="game-penalty">
+    <div class="game-card" id="penaltyCard">
+      <div class="game-head">
+        <div class="game-num">5</div>
+        <div>
+          <h2>Sút penalty</h2>
+          <p>Chạm vào một góc khung thành để sút — thủ môn sẽ bay người cản phá. Bé có <b>5 lượt sút</b>, ghi từ <b>3 bàn</b> trở lên là thắng. Góc cao khó sút nhưng thủ môn cũng khó với tới!</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> tọa độ điểm sút</span>
+        <span class="skill">Nhân vật máy tự chọn hướng</span>
+        <span class="skill">Đếm lượt &amp; điều kiện thắng</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Bàn thắng</span><span class="v" id="penGoals">0</span></div>
+        <div class="stat"><span class="k">Lượt sút</span><span class="v" id="penShots">0/5</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="penalty" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="penReset" type="button">↻ Chơi lại</button>
+      </div>
+      <div class="penalty-stage" id="penaltyStage">
+        <div class="goal">
+          <div class="keeper" id="penKeeper" aria-hidden="true">
+            <svg viewBox="0 0 100 110">
+              <circle cx="50" cy="18" r="13" fill="#f2c094"/>
+              <path d="M37 14a13 13 0 0 1 26 0l-3-9H40z" fill="#5b3a1e"/>
+              <rect x="34" y="30" width="32" height="34" rx="9" fill="#ffb703"/>
+              <path d="M36 36L12 20M64 36l24-16" stroke="#ffb703" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="10" cy="19" r="8" fill="#fff" stroke="#0a56c4" stroke-width="3"/>
+              <circle cx="90" cy="19" r="8" fill="#fff" stroke="#0a56c4" stroke-width="3"/>
+              <path d="M42 64l-6 34M58 64l6 34" stroke="#12315e" stroke-width="12" stroke-linecap="round"/>
+              <path d="M28 100h16M56 100h16" stroke="#e85d04" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="goal-zones" id="penZones">
+            <button type="button" data-zone="0" aria-label="Sút góc cao bên trái"></button>
+            <button type="button" data-zone="1" aria-label="Sút cao chính giữa"></button>
+            <button type="button" data-zone="2" aria-label="Sút góc cao bên phải"></button>
+            <button type="button" data-zone="3" aria-label="Sút góc thấp bên trái"></button>
+            <button type="button" data-zone="4" aria-label="Sút thấp chính giữa"></button>
+            <button type="button" data-zone="5" aria-label="Sút góc thấp bên phải"></button>
+          </div>
+        </div>
+        <div class="pen-ball" id="penBall" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#12315e" stroke-width="3"/><path d="M32 19l11 8-4 13H25l-4-13z" fill="#12315e"/><path d="M32 19V6M43 27l13-4M39 40l8 11M25 40l-8 11M21 27L8 23" stroke="#12315e" stroke-width="3"/></svg>
+        </div>
+        <div class="pen-result" id="penResult" aria-live="polite"></div>
+      </div>
+      <p class="game-hint">Chạm hoặc bấm chuột vào vị trí muốn sút trong khung thành. Máy tính có thể bấm phím <kbd>1</kbd>–<kbd>6</kbd> tương ứng 6 góc sút.</p>
+      <div class="win-banner" id="penEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b id="penEndTitle"></b><span id="penEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="penAgain" type="button">Sút lại 5 lượt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 6: Jump ===== -->
+  <section class="game" id="game-jump">
+    <div class="game-card" id="jumpCard">
+      <div class="game-head">
+        <div class="game-num">6</div>
+        <div>
+          <h2>Nhảy ăn xu</h2>
+          <p>Bạn thỏ tự chạy — bé chạm màn hình hoặc bấm <b>Nhảy</b> để nhảy qua tảng đá và ăn xu vàng. Đụng đá mất 1 mạng, bé có <b>3 mạng</b>. Chạy càng xa càng nhanh!</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> trọng lực &amp; lực nhảy</span>
+        <span class="skill">Cuộn nền vô hạn</span>
+        <span class="skill">Ăn vật phẩm cộng điểm</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Điểm</span><span class="v" id="jumpScore">0</span></div>
+        <div class="stat"><span class="k">Xu</span><span class="v" id="jumpCoins">0</span></div>
+        <div class="stat"><span class="k">Mạng</span><span class="v" id="jumpLives">♥♥♥</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="jump" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="jumpStart" type="button">▶ Bắt đầu chạy</button>
+      </div>
+      <div class="stage">
+        <canvas class="game-canvas" id="jumpCanvas" width="680" height="360" tabindex="0"
+          aria-label="Đường chạy của thỏ. Bấm vào đây rồi nhấn phím cách hoặc mũi tên lên để nhảy."></canvas>
+      </div>
+      <div class="controls-row">
+        <button class="ctl-btn ctl-wide" id="jumpBtn" type="button">⬆ NHẢY</button>
+      </div>
+      <p class="game-hint">Điện thoại: chạm vào khung game hoặc nút NHẢY. Máy tính: phím <kbd>Cách</kbd> hoặc <kbd>↑</kbd> sau khi bấm vào khung game.</p>
+      <div class="win-banner lose" id="jumpEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b>Thỏ mệt rồi, nghỉ một chút nhé!</b><span id="jumpEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="jumpAgain" type="button">Chạy lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 7: Fruit ===== -->
+  <section class="game" id="game-fruit">
+    <div class="game-card" id="fruitCard">
+      <div class="game-head">
+        <div class="game-num">7</div>
+        <div>
+          <h2>Hứng trái cây</h2>
+          <p>Di chuyển giỏ để hứng trái cây rơi xuống trong <b>45 giây</b>: mỗi quả <b>+10 điểm</b>, quả vàng <b>+30 điểm</b>. Hứng trúng bom hoặc làm rơi trái cây sẽ mất 1 mạng — bé có <b>3 mạng</b>!</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> điều khiển bằng chuột / cảm ứng</span>
+        <span class="skill">Vật rơi ngẫu nhiên</span>
+        <span class="skill">Đồng hồ đếm ngược</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Điểm</span><span class="v" id="fruitScore">0</span></div>
+        <div class="stat"><span class="k">Mạng</span><span class="v" id="fruitLives">♥♥♥</span></div>
+        <div class="stat"><span class="k">Còn lại</span><span class="v" id="fruitTime">45s</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="fruit" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="fruitStart" type="button">▶ Bắt đầu hứng</button>
+      </div>
+      <div class="stage">
+        <canvas class="game-canvas" id="fruitCanvas" width="640" height="440" tabindex="0"
+          aria-label="Khu vườn trái cây. Kéo chuột hoặc ngón tay để di chuyển giỏ, hoặc dùng phím mũi tên trái phải."></canvas>
+      </div>
+      <div class="controls-row">
+        <button class="ctl-btn" id="fruitLeft" type="button" aria-label="Giỏ sang trái">◀</button>
+        <button class="ctl-btn" id="fruitRight" type="button" aria-label="Giỏ sang phải">▶</button>
+      </div>
+      <p class="game-hint">Kéo ngón tay hoặc chuột trên khung game để giỏ đi theo. Máy tính dùng thêm phím <kbd>←</kbd><kbd>→</kbd> hoặc <kbd>A</kbd><kbd>D</kbd>.</p>
+      <div class="win-banner" id="fruitEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b id="fruitEndTitle"></b><span id="fruitEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="fruitAgain" type="button">Hứng lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 8: Whack ===== -->
+  <section class="game" id="game-whack">
+    <div class="game-card" id="whackCard">
+      <div class="game-head">
+        <div class="game-num">8</div>
+        <div>
+          <h2>Đập chuột</h2>
+          <p>Chuột chũi ngoi lên từ 9 cái hang — chạm trúng thật nhanh trong <b>30 giây</b>! Chuột thường <b>+10 điểm</b>, chuột vàng <b>+30 điểm</b>. Càng về cuối chuột càng nhanh.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> vị trí ngẫu nhiên</span>
+        <span class="skill">Phản xạ &amp; đếm ngược</span>
+        <span class="skill">Điểm thưởng đặc biệt</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Điểm</span><span class="v" id="whackScore">0</span></div>
+        <div class="stat"><span class="k">Đã đập</span><span class="v" id="whackHits">0</span></div>
+        <div class="stat"><span class="k">Còn lại</span><span class="v" id="whackTime">30s</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="whack" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="whackStart" type="button">▶ Bắt đầu đập</button>
+      </div>
+      <div class="whack-grid" id="whackGrid" role="group" aria-label="9 hang chuột chũi"></div>
+      <p class="game-hint">Chạm hoặc bấm chuột vào chuột khi nó ngoi lên. Máy tính có thể bấm phím <kbd>1</kbd>–<kbd>9</kbd> theo vị trí hang.</p>
+      <div class="win-banner" id="whackEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b id="whackEndTitle"></b><span id="whackEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="whackAgain" type="button">Đập lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 9: Quiz ===== -->
+  <section class="game" id="game-quiz">
+    <div class="game-card" id="quizCard">
+      <div class="game-head">
+        <div class="game-num">9</div>
+        <div>
+          <h2>Quiz toán nhanh</h2>
+          <p>Trả lời <b>10 câu</b> cộng, trừ, nhân. Mỗi câu đúng <b>+10 điểm</b>, trả lời đúng liên tiếp được cộng thêm điểm chuỗi. Bé được bao nhiêu điểm?</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> sinh câu hỏi ngẫu nhiên</span>
+        <span class="skill">Kiểm tra đáp án</span>
+        <span class="skill">Điểm chuỗi &amp; xếp hạng</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Câu</span><span class="v" id="quizNum">0/10</span></div>
+        <div class="stat"><span class="k">Điểm</span><span class="v" id="quizScore">0</span></div>
+        <div class="stat"><span class="k">Đúng liên tiếp</span><span class="v" id="quizStreak">0</span></div>
+        <div class="stat"><span class="k">Thời gian</span><span class="v" id="quizTime">0:00</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="quiz" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="quizStart" type="button">▶ Bắt đầu làm quiz</button>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-progress"><i id="quizBar"></i></div>
+        <div class="quiz-q" id="quizQ">Bé sẵn sàng chưa?</div>
+        <div class="quiz-answers" id="quizAnswers"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Bấm “Bắt đầu làm quiz” để nhận câu hỏi đầu tiên nhé!</div>
+      </div>
+      <p class="game-hint">Chạm hoặc bấm chuột vào đáp án. Máy tính có thể bấm phím <kbd>1</kbd>–<kbd>4</kbd> để chọn đáp án tương ứng.</p>
+      <div class="win-banner" id="quizEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b id="quizEndTitle"></b><span id="quizEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="quizAgain" type="button">Làm quiz mới</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 10: Garden ===== -->
+  <section class="game" id="game-garden">
+    <div class="game-card" id="gardenCard">
+      <div class="game-head">
+        <div class="game-num">10</div>
+        <div>
+          <h2>Bảo vệ khu vườn</h2>
+          <p>Sâu bọ bò theo 4 làn về phía vườn rau bên trái. Chạm vào sâu để đuổi đi — đuổi đủ <b>20 con</b> là thắng. Nếu sâu chạm vào vườn, bé mất 1 cây; mất hết <b>5 cây</b> là thua!</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> làn đường &amp; sóng kẻ địch</span>
+        <span class="skill">Chạm để tương tác</span>
+        <span class="skill">Thắng / thua theo mục tiêu</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Đã đuổi</span><span class="v" id="gardenScore">0/20</span></div>
+        <div class="stat"><span class="k">Cây còn lại</span><span class="v" id="gardenLives">5</span></div>
+        <div class="spacer"></div>
+        <button class="pick-btn" type="button" data-pick="garden" aria-pressed="false">＋ Chọn học game này</button>
+        <button class="btn btn-orange btn-sm" id="gardenStart" type="button">▶ Bắt đầu bảo vệ</button>
+      </div>
+      <div class="stage">
+        <canvas class="game-canvas" id="gardenCanvas" width="680" height="400" tabindex="0"
+          aria-label="Khu vườn và 4 làn sâu bọ. Chạm vào sâu để đuổi, hoặc bấm phím 1 đến 4 để đuổi con sâu gần vườn nhất ở làn đó."></canvas>
+      </div>
+      <p class="game-hint">Chạm hoặc bấm chuột đúng vào con sâu. Máy tính: bấm vào khung game rồi nhấn <kbd>1</kbd>–<kbd>4</kbd> để đuổi con sâu gần vườn nhất ở làn tương ứng.</p>
+      <div class="win-banner" id="gardenEnd" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b id="gardenEndTitle"></b><span id="gardenEndDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="gardenAgain" type="button">Bảo vệ lại</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Roadmap ===== -->
   <section class="roadmap">
-    <h2>Trong khóa học, bé sẽ tự làm 3 game này</h2>
-    <p>Khóa học <b>6 buổi, mỗi buổi 60–75 phút</b> cho bé 9–12 tuổi, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé chưa cần biết lập trình — chỉ cần đọc được hướng dẫn, dùng chuột kéo thả và có máy tính để học. Cuối khóa bé tự trình diễn game cho ba mẹ xem.</p>
+    <h2>Khóa 6 buổi: bé tự làm 3 game mình đã chọn</h2>
+    <p>Khóa học <b>6 buổi, mỗi buổi 60–75 phút</b> cho bé 9–12 tuổi, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé chọn 3 game yêu thích trong thư viện 10 game mẫu ở trên; mỗi game học trong 2 buổi, từ bản cơ bản đến thêm điểm số, cấp độ và trang trí theo ý bé. Bé chưa cần biết lập trình — chỉ cần đọc được hướng dẫn, dùng chuột kéo thả và có máy tính để học. Cuối khóa bé tự trình diễn 3 sản phẩm cho ba mẹ xem.</p>
     <div class="steps">
       <div class="step">
         <div class="when">Buổi 1–2</div>
-        <h3>Game lật thẻ trí nhớ</h3>
-        <p>Làm quen máy tính và kéo thả khối lệnh. Bé tạo thẻ, đếm lượt, đếm thời gian và làm màn hình chúc mừng khi thắng.</p>
+        <h3>Game thứ nhất bé chọn</h3>
+        <p>Làm quen máy tính và kéo thả khối lệnh. Bé dựng nhân vật, luật chơi cơ bản, điểm số và màn hình chúc mừng khi thắng.</p>
       </div>
       <div class="step">
         <div class="when">Buổi 3–4</div>
-        <h3>Game mê cung về đích</h3>
-        <p>Điều khiển nhân vật bằng phím, xử lý va chạm với tường, nhặt xu, mở khóa cửa và tự thiết kế mê cung của riêng mình.</p>
+        <h3>Game thứ hai bé chọn</h3>
+        <p>Thêm điều khiển, va chạm, vật phẩm và độ khó tăng dần. Bé bắt đầu tự sửa lỗi và thay đổi game theo ý tưởng riêng.</p>
       </div>
       <div class="step">
         <div class="when">Buổi 5–6</div>
-        <h3>Game ghép hình &amp; trình diễn</h3>
-        <p>Kéo thả mảnh ghép, kiểm tra đúng sai, thêm điểm số và cấp độ. Buổi cuối bé sửa lỗi, trang trí và trình diễn sản phẩm cho phụ huynh.</p>
+        <h3>Game thứ ba &amp; trình diễn</h3>
+        <p>Hoàn thiện game cuối, trang trí cả 3 sản phẩm. Buổi cuối bé trình diễn và giới thiệu 3 game của mình cho phụ huynh.</p>
       </div>
     </div>
   </section>
@@ -606,18 +1084,18 @@
   <!-- ===== CTA ===== -->
   <section class="cta" id="dang-ky">
     <h2>Đăng ký khóa làm game cho bé</h2>
-    <p>Khóa học 6 buổi, mỗi buổi 60–75 phút, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé tự làm đủ 3 game — lật thẻ trí nhớ, mê cung về đích và ghép hình puzzle — rồi trình diễn sản phẩm cho ba mẹ vào buổi cuối.</p>
+    <p>Khóa học 6 buổi, mỗi buổi 60–75 phút, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé chọn <b>3 game yêu thích trong thư viện 10 game mẫu</b>, tự làm cả 3 game đó trong khóa học và trình diễn sản phẩm cho ba mẹ vào buổi cuối. Hiện tại đã chọn: <b id="ctaPickCount">0/3 game</b>.</p>
     <div class="msg-box">
-      <div class="msg-text" id="copyText">GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi.</div>
-      <button class="btn btn-orange" id="copyBtn" type="button">Sao chép tin nhắn</button>
+      <div class="msg-text" id="copyText">GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi. Bé chọn học 3 game: (hãy chọn đủ 3 game trong thư viện 10 game mẫu).</div>
+      <button class="btn btn-orange" id="copyBtn" type="button">Sao chép tin nhắn đăng ký</button>
     </div>
     <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
-    <p style="margin:6px 0 0">Phụ huynh sao chép nội dung trên, điền tuổi và lớp của bé, rồi gửi qua tin nhắn cho thầy để đăng ký và xếp lịch học phù hợp.</p>
+    <p style="margin:6px 0 0">Phụ huynh chọn đủ 3 game cho bé, sao chép nội dung trên, điền tuổi và lớp của bé, rồi gửi qua tin nhắn cho thầy để đăng ký và xếp lịch học phù hợp. Chưa chọn đủ 3 game? <a href="#thu-vien" style="color:#ffe1b8;font-weight:700">Quay lại thư viện 10 game</a> để chọn tiếp nhé.</p>
   </section>
 </main>
 
 <footer>
-  3 game mẫu dành cho bé 9–12 tuổi · Chơi được trên máy tính, máy tính bảng và điện thoại<br/>
+  Thư viện 10 game mẫu dành cho bé 9–12 tuổi · Bé chọn 3 game để học · Chơi được trên máy tính, máy tính bảng và điện thoại<br/>
   Mục tiêu không phải ép con thành lập trình viên, mà giúp con dùng máy tính để sáng tạo thay vì chỉ giải trí.
 </footer>
 
@@ -673,6 +1151,11 @@ var SFX = {
   key:   function(){ beep(880, .12, 0, "triangle"); beep(1174, .18, .1, "triangle"); },
   bump:  function(){ beep(160, .12, 0, "sine"); },
   place: function(){ beep(520, .1, 0, "triangle"); },
+  pop:   function(){ beep(900, .09, 0, "square"); },
+  jump:  function(){ beep(500, .12, 0, "triangle"); beep(760, .12, .07, "triangle"); },
+  hit:   function(){ beep(180, .2, 0, "sawtooth"); },
+  goal:  function(){ [659,784,1046,1318].forEach(function(f,i){ beep(f, .2, i * .1, "triangle"); }); },
+  zap:   function(){ beep(1200, .08, 0, "square"); beep(700, .1, .06, "square"); },
   win:   function(){ [523,659,784,1046].forEach(function(f,i){ beep(f, .24, i * .13, "triangle"); }); }
 };
 $("soundToggle").addEventListener("click", function(){
@@ -1151,11 +1634,1194 @@ $("puzzlePreview").addEventListener("click", function(){
 });
 puzNewGame();
 
+/* ================= shared helpers for new games ================= */
+function hearts(n){
+  var s = "";
+  for (var i = 0; i < 3; i++) s += i < n ? "♥" : "♡";
+  return s;
+}
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function canvasPoint(canvas, e){
+  var rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * canvas.width / rect.width,
+    y: (e.clientY - rect.top) * canvas.height / rect.height
+  };
+}
+function holdButton(el, set){
+  function on(e){ e.preventDefault(); set(true); }
+  function off(){ set(false); }
+  el.addEventListener("pointerdown", on);
+  el.addEventListener("pointerup", off);
+  el.addEventListener("pointerleave", off);
+  el.addEventListener("pointercancel", off);
+  el.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+}
+function drawCarShape(ctx, cx, cy, w, h, body, glass){
+  ctx.fillStyle = "#12315e";
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(p){
+    rr(ctx, cx + p[0] * w * 0.5 - 7, cy + p[1] * h * 0.32 - 13, 14, 26, 5); ctx.fill();
+  });
+  ctx.fillStyle = body;
+  rr(ctx, cx - w / 2, cy - h / 2, w, h, 16); ctx.fill();
+  ctx.fillStyle = glass;
+  rr(ctx, cx - w * 0.36, cy - h * 0.30, w * 0.72, h * 0.26, 8); ctx.fill();
+  rr(ctx, cx - w * 0.36, cy + h * 0.10, w * 0.72, h * 0.20, 8); ctx.fill();
+  ctx.fillStyle = "#ffe89a";
+  ctx.beginPath(); ctx.arc(cx - w * 0.32, cy - h * 0.44, 6, 0, 7); ctx.arc(cx + w * 0.32, cy - h * 0.44, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  rr(ctx, cx - w * 0.22, cy - h * 0.06, w * 0.44, h * 0.10, 5); ctx.fill();
+}
+
+/* ================= Game 4: Race ================= */
+(function(){
+  var cv = $("raceCanvas"), ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height;
+  var ROAD_L = 140, ROAD_R = 500, LANES = [200, 320, 440];
+  var st = null, raf = null, last = 0;
+  var keys = { left: false, right: false };
+
+  function fresh(){
+    return { running: false, x: 320, targetX: null, score: 0, lives: 3,
+             obstacles: [], spawnIn: 0.7, dash: 0, invuln: 0, time: 0 };
+  }
+  function level(){ return 1 + Math.floor(st.score / 150); }
+  function speed(){ return Math.min(560, 250 + level() * 38); }
+  function stats(){
+    $("raceScore").textContent = Math.floor(st.score);
+    $("raceLives").textContent = hearts(st.lives);
+    $("raceSpeed").textContent = level();
+  }
+  function draw(){
+    ctx.fillStyle = "#58b368"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#3f9d63";
+    for (var i = 0; i < 8; i++){
+      var ty = ((i * 90 + st.dash * 1.4) % (H + 90)) - 45;
+      ctx.beginPath(); ctx.arc(52, ty, 26, 0, 7); ctx.arc(W - 52, ty + 44, 26, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = "#42506b"; ctx.fillRect(ROAD_L, 0, ROAD_R - ROAD_L, H);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(ROAD_L + 6, 0, 7, H); ctx.fillRect(ROAD_R - 13, 0, 7, H);
+    ctx.fillStyle = "#ffd60a";
+    [260, 380].forEach(function(lx){
+      for (var y = -60; y < H; y += 76) ctx.fillRect(lx - 4, y + (st.dash % 76), 8, 42);
+    });
+    st.obstacles.forEach(function(o){
+      if (o.type === "car"){
+        drawCarShape(ctx, o.x, o.y, 62, 96, o.color, "#dff3ff");
+      } else if (o.type === "barrier"){
+        ctx.fillStyle = "#fff"; rr(ctx, o.x - 44, o.y - 16, 88, 32, 7); ctx.fill();
+        ctx.fillStyle = "#e85d04";
+        for (var s = -3; s < 4; s += 2){ ctx.save(); ctx.beginPath(); ctx.rect(o.x - 44, o.y - 16, 88, 32); ctx.clip();
+          ctx.translate(o.x + s * 16, o.y); ctx.rotate(0.6); ctx.fillRect(-6, -26, 12, 52); ctx.restore(); }
+        ctx.fillStyle = "#12315e"; ctx.fillRect(o.x - 38, o.y + 16, 9, 16); ctx.fillRect(o.x + 29, o.y + 16, 9, 16);
+      } else {
+        ctx.fillStyle = "#ff7a1a";
+        ctx.beginPath(); ctx.moveTo(o.x, o.y - 30); ctx.lineTo(o.x + 24, o.y + 24); ctx.lineTo(o.x - 24, o.y + 24); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.fillRect(o.x - 14, o.y + 2, 28, 9);
+        ctx.fillStyle = "#e85d04"; rr(ctx, o.x - 30, o.y + 22, 60, 10, 4); ctx.fill();
+      }
+    });
+    var blink = st.invuln > 0 && Math.floor(st.time * 10) % 2 === 0;
+    if (!blink) drawCarShape(ctx, st.x, 348, 66, 100, "#ff7a1a", "#bfe3ff");
+    if (!st.running && st.score === 0){
+      ctx.fillStyle = "rgba(7,58,134,.55)"; rr(ctx, 150, 168, 340, 76, 18); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "800 30px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Sẵn sàng đua chưa?", W / 2, 202);
+      ctx.font = "600 19px 'Be Vietnam Pro',sans-serif";
+      ctx.fillText("Bấm nút Bắt đầu đua ở trên nhé!", W / 2, 230);
+    }
+  }
+  function end(){
+    st.running = false;
+    if (raf) cancelAnimationFrame(raf); raf = null;
+    var sc = Math.floor(st.score);
+    $("raceEndTitle").textContent = sc >= 600 ? "Tay đua siêu hạng!" : sc >= 300 ? "Lái rất cừ rồi!" : "Hết mạng rồi!";
+    $("raceEndDetail").textContent = "Bé đi được " + sc + " điểm, đạt tốc độ cấp " + level() + ". " +
+      (sc >= 300 ? "Thử phá kỷ lục của chính mình nào!" : "Né sớm hơn một chút là đi xa hơn ngay!");
+    $("raceEnd").classList.add("show");
+    $("raceStart").textContent = "▶ Bắt đầu đua";
+    SFX.win(); confetti($("raceCard"));
+    draw();
+  }
+  function frame(ts){
+    if (!st.running) return;
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+    last = ts; st.time += dt;
+    var sp = speed();
+    st.dash += sp * dt;
+    st.score += sp * dt / 16;
+    if (st.invuln > 0) st.invuln -= dt;
+    var vx = 0;
+    if (keys.left) vx -= 420;
+    if (keys.right) vx += 420;
+    if (vx !== 0){ st.x += vx * dt; st.targetX = null; }
+    else if (st.targetX !== null){
+      var d = st.targetX - st.x;
+      st.x += Math.max(-520 * dt, Math.min(520 * dt, d));
+    }
+    st.x = Math.max(ROAD_L + 42, Math.min(ROAD_R - 42, st.x));
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0){
+      var lane = LANES[Math.floor(Math.random() * 3)];
+      var roll = Math.random();
+      var type = roll < 0.42 ? "cone" : roll < 0.72 ? "barrier" : "car";
+      var colors = ["#2ea3f2", "#ef476f", "#7b5ea7", "#06d6a0"];
+      st.obstacles.push({ x: lane, y: -70, type: type,
+        w: type === "car" ? 62 : type === "barrier" ? 88 : 52,
+        h: type === "car" ? 96 : type === "barrier" ? 48 : 62,
+        color: colors[Math.floor(Math.random() * colors.length)] });
+      st.spawnIn = Math.max(0.52, 1.12 - level() * 0.07) * (0.8 + Math.random() * 0.5);
+    }
+    st.obstacles.forEach(function(o){ o.y += sp * dt; });
+    st.obstacles = st.obstacles.filter(function(o){ return o.y < H + 80; });
+    for (var i = 0; i < st.obstacles.length; i++){
+      var o = st.obstacles[i];
+      if (st.invuln <= 0 &&
+          Math.abs(o.x - st.x) < (o.w + 56) / 2 &&
+          Math.abs(o.y - 348) < (o.h + 88) / 2){
+        st.obstacles.splice(i, 1);
+        st.lives--; st.invuln = 1.4;
+        SFX.hit(); stats();
+        if (st.lives <= 0){ draw(); end(); return; }
+        break;
+      }
+    }
+    stats(); draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){
+    if (raf) cancelAnimationFrame(raf);
+    st = fresh(); st.running = true;
+    $("raceEnd").classList.remove("show");
+    $("raceStart").textContent = "↻ Đua lại từ đầu";
+    stats(); last = performance.now();
+    raf = requestAnimationFrame(frame);
+    cv.focus({ preventScroll: true });
+  }
+  st = fresh(); stats(); draw();
+  $("raceStart").addEventListener("click", start);
+  $("raceAgain").addEventListener("click", start);
+  holdButton($("raceLeft"), function(v){ keys.left = v; });
+  holdButton($("raceRight"), function(v){ keys.right = v; });
+  var dragging = false;
+  cv.addEventListener("pointerdown", function(e){
+    dragging = true; st.targetX = canvasPoint(cv, e).x;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove", function(e){ if (dragging) st.targetX = canvasPoint(cv, e).x; });
+  cv.addEventListener("pointerup", function(){ dragging = false; });
+  cv.addEventListener("pointercancel", function(){ dragging = false; });
+  document.addEventListener("keydown", function(e){
+    if (!$("game-race").contains(document.activeElement)) return;
+    var k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "a"){ e.preventDefault(); keys.left = true; }
+    if (k === "arrowright" || k === "d"){ e.preventDefault(); keys.right = true; }
+  });
+  document.addEventListener("keyup", function(e){
+    var k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "a") keys.left = false;
+    if (k === "arrowright" || k === "d") keys.right = false;
+  });
+})();
+
+/* ================= Game 5: Penalty ================= */
+(function(){
+  var shots = 0, goals = 0, busy = false, finished = false, timers = [];
+  var keeper = $("penKeeper"), ball = $("penBall"), result = $("penResult");
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function stats(){
+    $("penGoals").textContent = goals;
+    $("penShots").textContent = shots + "/5";
+  }
+  function resetPositions(){
+    keeper.style.left = "50%"; keeper.style.top = "16%";
+    keeper.style.transform = "translateX(-50%) rotate(0deg)";
+    ball.style.left = "50%"; ball.style.top = "86%"; ball.style.width = "";
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    shots = 0; goals = 0; busy = false; finished = false;
+    result.textContent = "";
+    $("penEnd").classList.remove("show");
+    resetPositions(); stats();
+  }
+  function finish(){
+    finished = true;
+    var win = goals >= 3;
+    var banner = $("penEnd");
+    banner.classList.toggle("lose", !win);
+    $("penEndTitle").textContent = win ? "Thắng rồi! Bé sút quá hay!" : "Thua sát nút, tiếc quá!";
+    $("penEndDetail").textContent = "Bé ghi " + goals + "/5 bàn. " +
+      (goals === 5 ? "Hoàn hảo, thủ môn không chạm được bóng!" :
+       win ? "Đủ 3 bàn để thắng — thử ghi 5/5 ở lượt sau nhé!" :
+             "Mẹo nhỏ: sút vào góc thấp thường chắc ăn hơn góc cao.");
+    banner.classList.add("show");
+    if (win){ SFX.win(); confetti($("penaltyCard")); } else SFX.wrong();
+  }
+  function shoot(zone){
+    if (busy || finished) return;
+    busy = true;
+    result.textContent = "";
+    var col = zone % 3, row = Math.floor(zone / 3);
+    var keeperZone = Math.floor(Math.random() * 6);
+    var kCol = keeperZone % 3, kRow = Math.floor(keeperZone / 3);
+    var topCorner = row === 0 && col !== 1;
+    var missed = topCorner && Math.random() < 0.16;
+    var saved = !missed && keeperZone === zone;
+    /* ball flies to the chosen zone (or wide of the post) */
+    var bx = 9 + 82 * (col + 0.5) / 3;
+    var by = 7 + 56 * (row + 0.5) / 2;
+    if (missed){ bx += col === 0 ? -11 : 11; by -= 7; }
+    ball.style.left = bx + "%"; ball.style.top = by + "%"; ball.style.width = "6%";
+    keeper.style.left = ((kCol + 0.5) / 3 * 100) + "%";
+    keeper.style.top = (kRow === 0 ? 2 : 40) + "%";
+    keeper.style.transform = "translateX(-50%) rotate(" + (kCol === 0 ? -42 : kCol === 2 ? 42 : 0) + "deg)";
+    SFX.pop();
+    later(function(){
+      shots++;
+      if (missed){
+        result.textContent = "Sút ra ngoài rồi!";
+        result.style.color = "#ffe1b8";
+        SFX.wrong();
+      } else if (saved){
+        result.textContent = "Thủ môn cản phá!";
+        result.style.color = "#ffd6e0";
+        SFX.hit();
+      } else {
+        goals++;
+        result.textContent = "VÀO! Ghi bàn!";
+        result.style.color = "#ffffff";
+        SFX.goal();
+      }
+      stats();
+      later(function(){
+        result.textContent = "";
+        resetPositions();
+        busy = false;
+        if (shots >= 5) finish();
+      }, 1150);
+    }, 500);
+  }
+  document.querySelectorAll("#penZones button").forEach(function(btn){
+    btn.addEventListener("click", function(){ shoot(Number(btn.dataset.zone)); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (!$("game-penalty").contains(document.activeElement)) return;
+    var n = Number(e.key);
+    if (n >= 1 && n <= 6) shoot(n - 1);
+  });
+  $("penReset").addEventListener("click", reset);
+  $("penAgain").addEventListener("click", reset);
+  reset();
+})();
+
+/* ================= Game 6: Jump ================= */
+(function(){
+  var cv = $("jumpCanvas"), ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height, GROUND = 302;
+  var st = null, raf = null, last = 0;
+  function fresh(){
+    return { mode: "idle", y: 0, vy: 0, score: 0, coins: 0, lives: 3,
+             rocks: [], coinList: [], spawnIn: 1.1, coinIn: 0.6, offset: 0, invuln: 0, time: 0 };
+  }
+  function speed(){ return Math.min(560, 300 + st.score * 0.55); }
+  function stats(){
+    $("jumpScore").textContent = Math.floor(st.score);
+    $("jumpCoins").textContent = st.coins;
+    $("jumpLives").textContent = hearts(st.lives);
+  }
+  function drawRabbit(x, groundY){
+    var run = st.y === 0 ? Math.sin(st.time * 16) : 0;
+    ctx.save(); ctx.translate(x, groundY);
+    ctx.fillStyle = "#fff";
+    ctx.save(); ctx.translate(-6, -58); ctx.rotate(-0.25 + run * 0.05);
+    ctx.beginPath(); ctx.ellipse(0, -20, 8, 24, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#ffc2d4"; ctx.beginPath(); ctx.ellipse(0, -20, 4, 16, 0, 0, 7); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#fff";
+    ctx.save(); ctx.translate(8, -60); ctx.rotate(0.12 - run * 0.05);
+    ctx.beginPath(); ctx.ellipse(0, -20, 8, 24, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#ffc2d4"; ctx.beginPath(); ctx.ellipse(0, -20, 4, 16, 0, 0, 7); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.ellipse(0, -26, 30, 24, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(24, -48, 19, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(-28, -38, 11, 0, 7); ctx.fill();
+    ctx.fillStyle = "#12315e"; ctx.beginPath(); ctx.arc(30, -52, 3.4, 0, 7); ctx.fill();
+    ctx.fillStyle = "#ef476f"; ctx.beginPath(); ctx.arc(42, -45, 3.6, 0, 7); ctx.fill();
+    ctx.fillStyle = "#ffd6e0"; ctx.beginPath(); ctx.arc(24, -40, 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.ellipse(14 + run * 9, -5, 14, 6, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-14 - run * 9, -5, 14, 6, 0, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  function draw(){
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#5db9f5"); grad.addColorStop(0.75, "#dff3ff"); grad.addColorStop(1, "#eaf7e6");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#ffd60a"; ctx.beginPath(); ctx.arc(606, 54, 30, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    for (var i = 0; i < 4; i++){
+      var cx = W - ((i * 210 + st.offset * 0.35) % (W + 220)) + 60;
+      var cy = 46 + (i % 2) * 34;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 42, 17, 0, 0, 7);
+      ctx.ellipse(cx + 30, cy - 10, 30, 15, 0, 0, 7);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#9ad69a";
+    ctx.beginPath(); ctx.ellipse(120 - (st.offset * 0.5 % 480), GROUND + 26, 260, 74, 0, Math.PI, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(560 - (st.offset * 0.5 % 480), GROUND + 30, 280, 82, 0, Math.PI, 7); ctx.fill();
+    ctx.fillStyle = "#58b368"; ctx.fillRect(0, GROUND, W, H - GROUND);
+    ctx.fillStyle = "#7a5230"; ctx.fillRect(0, GROUND + 34, W, H - GROUND - 34);
+    ctx.strokeStyle = "#2e8b57"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (var g = 0; g < 14; g++){
+      var gx = W - ((g * 64 + st.offset) % (W + 64));
+      ctx.beginPath();
+      ctx.moveTo(gx, GROUND + 16); ctx.lineTo(gx - 5, GROUND + 4);
+      ctx.moveTo(gx + 6, GROUND + 16); ctx.lineTo(gx + 10, GROUND + 3);
+      ctx.stroke();
+    }
+    st.coinList.forEach(function(c){
+      ctx.fillStyle = "#ffb703"; ctx.beginPath(); ctx.arc(c.x, c.y, 15, 0, 7); ctx.fill();
+      ctx.fillStyle = "#ffe89a"; ctx.beginPath(); ctx.arc(c.x, c.y, 10.5, 0, 7); ctx.fill();
+      ctx.fillStyle = "#e8930c"; ctx.font = "800 15px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("★", c.x, c.y + 5.5);
+    });
+    st.rocks.forEach(function(r){
+      ctx.fillStyle = "#8d99ae";
+      ctx.beginPath();
+      ctx.moveTo(r.x - r.w / 2, GROUND);
+      ctx.lineTo(r.x - r.w * 0.28, GROUND - r.h);
+      ctx.lineTo(r.x + r.w * 0.18, GROUND - r.h * 1.08);
+      ctx.lineTo(r.x + r.w / 2, GROUND);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#b8c4d6";
+      ctx.beginPath();
+      ctx.moveTo(r.x - r.w * 0.28, GROUND - r.h);
+      ctx.lineTo(r.x + r.w * 0.18, GROUND - r.h * 1.08);
+      ctx.lineTo(r.x + r.w * 0.05, GROUND - r.h * 0.45);
+      ctx.lineTo(r.x - r.w * 0.3, GROUND - r.h * 0.4);
+      ctx.closePath(); ctx.fill();
+    });
+    var blink = st.invuln > 0 && Math.floor(st.time * 10) % 2 === 0;
+    if (!blink) drawRabbit(112, GROUND - st.y);
+    if (st.mode === "idle"){
+      ctx.fillStyle = "rgba(7,58,134,.55)"; rr(ctx, 170, 118, 340, 76, 18); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "800 30px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Thỏ sẵn sàng chạy!", W / 2, 152);
+      ctx.font = "600 19px 'Be Vietnam Pro',sans-serif";
+      ctx.fillText("Bấm Bắt đầu chạy ở trên nhé!", W / 2, 180);
+    }
+  }
+  function end(){
+    st.mode = "ended";
+    if (raf) cancelAnimationFrame(raf); raf = null;
+    $("jumpEndDetail").textContent = "Bé đạt " + Math.floor(st.score) + " điểm và ăn được " + st.coins + " xu. " +
+      (st.score >= 350 ? "Thỏ chạy như bay!" : "Nhảy sớm hơn một nhịp sẽ qua đá dễ hơn đấy!");
+    $("jumpEnd").classList.add("show");
+    $("jumpStart").textContent = "▶ Bắt đầu chạy";
+    SFX.win(); confetti($("jumpCard"));
+    draw();
+  }
+  function frame(ts){
+    if (st.mode !== "running") return;
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+    last = ts; st.time += dt;
+    var sp = speed();
+    st.offset += sp * dt;
+    st.score += dt * 14;
+    if (st.invuln > 0) st.invuln -= dt;
+    if (st.y > 0 || st.vy > 0){
+      st.vy -= 1950 * dt;
+      st.y += st.vy * dt;
+      if (st.y <= 0){ st.y = 0; st.vy = 0; }
+    }
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0){
+      st.rocks.push({ x: W + 50, w: 42 + Math.random() * 22, h: 36 + Math.random() * 24 });
+      st.spawnIn = (0.95 + Math.random() * 0.75) * (330 / sp) + 0.35;
+    }
+    st.coinIn -= dt;
+    if (st.coinIn <= 0){
+      var baseY = GROUND - 78 - Math.random() * 70;
+      var n = 3 + Math.floor(Math.random() * 3);
+      for (var i = 0; i < n; i++)
+        st.coinList.push({ x: W + 40 + i * 46, y: baseY - Math.sin(i / (n - 1) * Math.PI) * 34 });
+      st.coinIn = 1.6 + Math.random() * 1.8;
+    }
+    st.rocks.forEach(function(r){ r.x -= sp * dt; });
+    st.coinList.forEach(function(c){ c.x -= sp * dt; });
+    st.rocks = st.rocks.filter(function(r){ return r.x > -70; });
+    st.coinList = st.coinList.filter(function(c){ return c.x > -40; });
+    var rabbitTop = GROUND - st.y - 66, rabbitBottom = GROUND - st.y;
+    for (var j = st.coinList.length - 1; j >= 0; j--){
+      var c = st.coinList[j];
+      if (Math.abs(c.x - 118) < 46 && c.y > rabbitTop - 12 && c.y < rabbitBottom + 8){
+        st.coinList.splice(j, 1);
+        st.coins++; st.score += 10;
+        SFX.coin();
+      }
+    }
+    for (var k = 0; k < st.rocks.length; k++){
+      var r = st.rocks[k];
+      if (st.invuln <= 0 && Math.abs(r.x - 112) < r.w / 2 + 24 && st.y < r.h - 6){
+        st.rocks.splice(k, 1);
+        st.lives--; st.invuln = 1.4;
+        SFX.hit(); stats();
+        if (st.lives <= 0){ draw(); end(); return; }
+        break;
+      }
+    }
+    stats(); draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function jump(){
+    if (st.mode === "idle"){ start(); return; }
+    if (st.mode !== "running") return;
+    if (st.y === 0){ st.vy = 860; st.y = 1; SFX.jump(); }
+  }
+  function start(){
+    if (raf) cancelAnimationFrame(raf);
+    st = fresh(); st.mode = "running";
+    $("jumpEnd").classList.remove("show");
+    $("jumpStart").textContent = "↻ Chạy lại từ đầu";
+    stats(); last = performance.now();
+    raf = requestAnimationFrame(frame);
+    cv.focus({ preventScroll: true });
+  }
+  st = fresh(); stats(); draw();
+  $("jumpStart").addEventListener("click", start);
+  $("jumpAgain").addEventListener("click", start);
+  $("jumpBtn").addEventListener("pointerdown", function(e){ e.preventDefault(); jump(); });
+  cv.addEventListener("pointerdown", function(e){ e.preventDefault(); jump(); });
+  document.addEventListener("keydown", function(e){
+    if (!$("game-jump").contains(document.activeElement)) return;
+    if (e.key === " " || e.key === "ArrowUp" || e.key.toLowerCase() === "w"){
+      e.preventDefault();
+      if (!e.repeat) jump();
+    }
+  });
+})();
+
+/* ================= Game 7: Fruit ================= */
+(function(){
+  var cv = $("fruitCanvas"), ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height, BASKET_Y = 386;
+  var st = null, raf = null, last = 0;
+  var keys = { left: false, right: false };
+  var FRUITS = [
+    { color: "#ef476f", name: "táo" },
+    { color: "#ff8c42", name: "cam" },
+    { color: "#ffd60a", name: "chanh" },
+    { color: "#06d6a0", name: "lê" },
+    { color: "#7b5ea7", name: "nho" }
+  ];
+  function fresh(){
+    return { mode: "idle", basketX: W / 2, targetX: null, items: [], score: 0, lives: 3,
+             timeLeft: 45, spawnIn: 0.4, time: 0, flash: 0 };
+  }
+  function stats(){
+    $("fruitScore").textContent = st.score;
+    $("fruitLives").textContent = hearts(st.lives);
+    $("fruitTime").textContent = Math.max(0, Math.ceil(st.timeLeft)) + "s";
+  }
+  function drawItem(it){
+    if (it.type === "bomb"){
+      ctx.fillStyle = "#263238"; ctx.beginPath(); ctx.arc(it.x, it.y, 21, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.beginPath(); ctx.arc(it.x - 7, it.y - 8, 6, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(it.x + 4, it.y - 19); ctx.quadraticCurveTo(it.x + 16, it.y - 30, it.x + 24, it.y - 26); ctx.stroke();
+      ctx.fillStyle = "#ffb703";
+      ctx.beginPath(); ctx.arc(it.x + 26, it.y - 26, 5 + Math.sin(st.time * 18) * 2, 0, 7); ctx.fill();
+      return;
+    }
+    ctx.fillStyle = it.color; ctx.beginPath(); ctx.arc(it.x, it.y, it.type === "gold" ? 23 : 21, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.beginPath(); ctx.ellipse(it.x - 8, it.y - 8, 6, 9, -0.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(it.x, it.y - 20); ctx.quadraticCurveTo(it.x + 2, it.y - 28, it.x + 8, it.y - 31); ctx.stroke();
+    ctx.fillStyle = "#2e8b57";
+    ctx.beginPath(); ctx.ellipse(it.x + 13, it.y - 27, 11, 6, -0.5, 0, 7); ctx.fill();
+    if (it.type === "gold"){
+      ctx.fillStyle = "#fff"; ctx.font = "800 20px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("★", it.x, it.y + 7);
+    }
+  }
+  function draw(){
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#aee3ff"); grad.addColorStop(0.7, "#e8f7ff"); grad.addColorStop(1, "#eaf7e6");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#3aa76d";
+    for (var i = 0; i < 7; i++){ ctx.beginPath(); ctx.arc(30 + i * 98, -6, 62, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#2e8b57";
+    for (var j = 0; j < 7; j++){ ctx.beginPath(); ctx.arc(76 + j * 98, 16, 46, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#58b368"; ctx.fillRect(0, H - 34, W, 34);
+    st.items.forEach(drawItem);
+    /* basket */
+    var bx = st.basketX;
+    ctx.fillStyle = st.flash > 0 ? "#ef476f" : "#b5651d";
+    ctx.beginPath();
+    ctx.moveTo(bx - 58, BASKET_Y); ctx.lineTo(bx + 58, BASKET_Y);
+    ctx.lineTo(bx + 44, BASKET_Y + 46); ctx.lineTo(bx - 44, BASKET_Y + 46);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(90,50,10,.55)"; ctx.lineWidth = 4;
+    [-34, -12, 12, 34].forEach(function(off){
+      ctx.beginPath(); ctx.moveTo(bx + off, BASKET_Y + 3); ctx.lineTo(bx + off * 0.78, BASKET_Y + 43); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.moveTo(bx - 52, BASKET_Y + 23); ctx.lineTo(bx + 52, BASKET_Y + 23); ctx.stroke();
+    ctx.fillStyle = "#8a4d12"; rr(ctx, bx - 64, BASKET_Y - 9, 128, 15, 7); ctx.fill();
+    if (st.mode === "idle"){
+      ctx.fillStyle = "rgba(7,58,134,.55)"; rr(ctx, 150, 182, 340, 76, 18); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "800 30px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Giỏ đã sẵn sàng!", W / 2, 216);
+      ctx.font = "600 19px 'Be Vietnam Pro',sans-serif";
+      ctx.fillText("Bấm Bắt đầu hứng ở trên nhé!", W / 2, 244);
+    }
+  }
+  function end(reason){
+    st.mode = "ended";
+    if (raf) cancelAnimationFrame(raf); raf = null;
+    var win = reason === "time" && st.score >= 200;
+    var banner = $("fruitEnd");
+    banner.classList.toggle("lose", !win);
+    $("fruitEndTitle").textContent =
+      reason === "lives" ? "Hết mạng rồi!" :
+      win ? "Hứng giỏi quá, giỏ đầy trái cây!" : "Hết giờ rồi!";
+    $("fruitEndDetail").textContent = "Bé đạt " + st.score + " điểm. " +
+      (win ? "Vượt mốc 200 điểm — nhà vô địch hứng trái cây!" :
+             "Đạt 200 điểm là thắng. Nhớ tránh xa quả bom đen nhé!");
+    banner.classList.add("show");
+    $("fruitStart").textContent = "▶ Bắt đầu hứng";
+    if (win){ SFX.win(); confetti($("fruitCard")); } else SFX.wrong();
+    stats(); draw();
+  }
+  function loseLife(){
+    st.lives--; st.flash = 0.35;
+    SFX.hit(); stats();
+    if (st.lives <= 0){ end("lives"); return true; }
+    return false;
+  }
+  function frame(ts){
+    if (st.mode !== "running") return;
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+    last = ts; st.time += dt;
+    st.timeLeft -= dt;
+    if (st.flash > 0) st.flash -= dt;
+    if (st.timeLeft <= 0){ st.timeLeft = 0; stats(); end("time"); return; }
+    var vx = 0;
+    if (keys.left) vx -= 520;
+    if (keys.right) vx += 520;
+    if (vx !== 0){ st.basketX += vx * dt; st.targetX = null; }
+    else if (st.targetX !== null){
+      var d = st.targetX - st.basketX;
+      st.basketX += Math.max(-760 * dt, Math.min(760 * dt, d));
+    }
+    st.basketX = Math.max(64, Math.min(W - 64, st.basketX));
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0){
+      var roll = Math.random();
+      var elapsed = 45 - st.timeLeft;
+      var item = { x: 46 + Math.random() * (W - 92), y: -30,
+                   vy: 175 + Math.random() * 85 + elapsed * 2.4 };
+      if (roll < 0.14) item.type = "bomb";
+      else if (roll < 0.22){ item.type = "gold"; item.color = "#ffb703"; }
+      else { item.type = "fruit"; item.color = FRUITS[Math.floor(Math.random() * FRUITS.length)].color; }
+      st.items.push(item);
+      st.spawnIn = Math.max(0.42, 0.82 - elapsed * 0.008) * (0.75 + Math.random() * 0.55);
+    }
+    for (var i = st.items.length - 1; i >= 0; i--){
+      var it = st.items[i];
+      it.y += it.vy * dt;
+      var caught = it.y > BASKET_Y - 16 && it.y < BASKET_Y + 22 && Math.abs(it.x - st.basketX) < 60;
+      if (caught){
+        st.items.splice(i, 1);
+        if (it.type === "bomb"){ if (loseLife()) return; }
+        else {
+          st.score += it.type === "gold" ? 30 : 10;
+          if (it.type === "gold") SFX.goal(); else SFX.coin();
+          stats();
+        }
+      } else if (it.y > H - 18){
+        st.items.splice(i, 1);
+        if (it.type !== "bomb"){ if (loseLife()) return; }
+      }
+    }
+    stats(); draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){
+    if (raf) cancelAnimationFrame(raf);
+    st = fresh(); st.mode = "running";
+    $("fruitEnd").classList.remove("show");
+    $("fruitStart").textContent = "↻ Hứng lại từ đầu";
+    stats(); last = performance.now();
+    raf = requestAnimationFrame(frame);
+    cv.focus({ preventScroll: true });
+  }
+  st = fresh(); stats(); draw();
+  $("fruitStart").addEventListener("click", start);
+  $("fruitAgain").addEventListener("click", start);
+  holdButton($("fruitLeft"), function(v){ keys.left = v; });
+  holdButton($("fruitRight"), function(v){ keys.right = v; });
+  var dragging = false;
+  cv.addEventListener("pointerdown", function(e){
+    dragging = true; st.targetX = canvasPoint(cv, e).x;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove", function(e){
+    if (dragging || e.pointerType === "mouse") st.targetX = canvasPoint(cv, e).x;
+  });
+  cv.addEventListener("pointerup", function(){ dragging = false; });
+  cv.addEventListener("pointercancel", function(){ dragging = false; });
+  document.addEventListener("keydown", function(e){
+    if (!$("game-fruit").contains(document.activeElement)) return;
+    var k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "a"){ e.preventDefault(); keys.left = true; }
+    if (k === "arrowright" || k === "d"){ e.preventDefault(); keys.right = true; }
+  });
+  document.addEventListener("keyup", function(e){
+    var k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "a") keys.left = false;
+    if (k === "arrowright" || k === "d") keys.right = false;
+  });
+})();
+
+/* ================= Game 8: Whack ================= */
+(function(){
+  function moleSVG(gold){
+    var fur = gold ? "#ffb703" : "#b08968";
+    var light = gold ? "#ffe89a" : "#e8c39e";
+    return '<svg viewBox="0 0 100 96">' +
+      '<circle cx="24" cy="26" r="13" fill="' + fur + '"/><circle cx="76" cy="26" r="13" fill="' + fur + '"/>' +
+      '<circle cx="24" cy="26" r="6.5" fill="' + light + '"/><circle cx="76" cy="26" r="6.5" fill="' + light + '"/>' +
+      '<ellipse cx="50" cy="56" rx="36" ry="38" fill="' + fur + '"/>' +
+      '<circle cx="37" cy="50" r="4.6" fill="#12315e"/><circle cx="63" cy="50" r="4.6" fill="#12315e"/>' +
+      '<ellipse cx="50" cy="66" rx="13" ry="9.5" fill="' + light + '"/>' +
+      '<circle cx="50" cy="62" r="4.6" fill="#ef476f"/>' +
+      '<rect x="44" y="70" width="12" height="10" rx="2.5" fill="#fff"/>' +
+      (gold ? '<path d="M50 2l3.4 7 7.6 1-5.5 5.3 1.3 7.5L50 19.4l-6.8 3.4 1.3-7.5L39 10l7.6-1z" fill="#ff7a1a"/>' : '') +
+      '</svg>';
+  }
+  var grid = $("whackGrid"), holes = [];
+  for (var i = 0; i < 9; i++){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hole";
+    btn.dataset.hole = i;
+    btn.setAttribute("aria-label", "Hang số " + (i + 1));
+    btn.innerHTML = '<span class="mole">' + moleSVG(false) + '</span><span class="plus"></span>';
+    (function(idx){ btn.addEventListener("click", function(){ hit(idx); }); })(i);
+    grid.appendChild(btn);
+    holes.push(btn);
+  }
+  var running = false, score = 0, hits = 0, timeLeft = 30;
+  var active = {}, timers = [], tickIv = null, startedAt = 0;
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function stats(){
+    $("whackScore").textContent = score;
+    $("whackHits").textContent = hits;
+    $("whackTime").textContent = Math.max(0, Math.ceil(timeLeft)) + "s";
+  }
+  function clearAll(){
+    timers.forEach(clearTimeout); timers = [];
+    if (tickIv) clearInterval(tickIv); tickIv = null;
+    active = {};
+    holes.forEach(function(h){ h.classList.remove("up", "hit"); });
+  }
+  function popOne(){
+    if (!running) return;
+    var free = [];
+    for (var i = 0; i < 9; i++) if (!active[i]) free.push(i);
+    if (free.length){
+      var idx = free[Math.floor(Math.random() * free.length)];
+      var gold = Math.random() < 0.14;
+      var hole = holes[idx];
+      hole.querySelector(".mole").innerHTML = moleSVG(gold);
+      hole.classList.remove("hit");
+      hole.classList.add("up");
+      var elapsed = 30 - timeLeft;
+      var visible = Math.max(600, 980 - elapsed * 13);
+      active[idx] = { gold: gold, timer: setTimeout(function(){
+        delete active[idx];
+        hole.classList.remove("up");
+      }, visible) };
+      timers.push(active[idx].timer);
+    }
+    var elapsed2 = 30 - timeLeft;
+    later(popOne, Math.max(430, 820 - elapsed2 * 13) * (0.7 + Math.random() * 0.6));
+  }
+  function hit(idx){
+    if (!running || !active[idx]) return;
+    var gold = active[idx].gold;
+    clearTimeout(active[idx].timer);
+    delete active[idx];
+    var hole = holes[idx];
+    hole.classList.remove("up");
+    hole.classList.add("hit");
+    hole.querySelector(".plus").textContent = gold ? "+30" : "+10";
+    score += gold ? 30 : 10;
+    hits++;
+    if (gold) SFX.goal(); else SFX.pop();
+    stats();
+    later(function(){ hole.classList.remove("hit"); }, 620);
+  }
+  function end(){
+    running = false;
+    clearAll();
+    timeLeft = 0; stats();
+    var banner = $("whackEnd");
+    var win = score >= 250;
+    banner.classList.toggle("lose", !win);
+    $("whackEndTitle").textContent = win ? "Tay nhanh như chớp!" : "Hết giờ rồi!";
+    $("whackEndDetail").textContent = "Bé đập trúng " + hits + " con chuột, đạt " + score + " điểm. " +
+      (win ? "Vượt mốc 250 điểm, quá xuất sắc!" : "Đạt 250 điểm là thắng — chuột vàng cho tới 30 điểm đấy!");
+    banner.classList.add("show");
+    $("whackStart").textContent = "▶ Bắt đầu đập";
+    if (win){ SFX.win(); confetti($("whackCard")); } else SFX.wrong();
+  }
+  function start(){
+    clearAll();
+    running = true; score = 0; hits = 0; timeLeft = 30;
+    startedAt = Date.now();
+    $("whackEnd").classList.remove("show");
+    $("whackStart").textContent = "↻ Đập lại từ đầu";
+    stats();
+    tickIv = setInterval(function(){
+      timeLeft = 30 - (Date.now() - startedAt) / 1000;
+      if (timeLeft <= 0){ end(); return; }
+      stats();
+    }, 200);
+    later(popOne, 350);
+    later(popOne, 750);
+  }
+  $("whackStart").addEventListener("click", start);
+  $("whackAgain").addEventListener("click", start);
+  document.addEventListener("keydown", function(e){
+    if (!$("game-whack").contains(document.activeElement)) return;
+    var n = Number(e.key);
+    if (n >= 1 && n <= 9) hit(n - 1);
+  });
+  stats();
+})();
+
+/* ================= Game 9: Quiz ================= */
+(function(){
+  var timer = makeTimer($("quizTime"));
+  var idx = 0, score = 0, streak = 0, correct = 0, answer = null, locked = true, playing = false;
+  var nextTimer = null;
+  function rand(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
+  function makeQuestion(){
+    var type = rand(0, 2), a, b, text;
+    if (type === 0){ a = rand(14, 89); b = rand(11, 78); answer = a + b; text = a + " + " + b + " = ?"; }
+    else if (type === 1){ a = rand(32, 99); b = rand(11, a - 9); answer = a - b; text = a + " − " + b + " = ?"; }
+    else { a = rand(3, 9); b = rand(3, 9); answer = a * b; text = a + " × " + b + " = ?"; }
+    var options = [answer];
+    var offsets = shuffle([1, 2, 3, 4, 5, 10, -1, -2, -3, -4, -5, -10]);
+    for (var i = 0; i < offsets.length && options.length < 4; i++){
+      var v = answer + offsets[i];
+      if (v > 0 && options.indexOf(v) === -1) options.push(v);
+    }
+    return { text: text, options: shuffle(options) };
+  }
+  function stats(){
+    $("quizNum").textContent = Math.min(idx, 10) + "/10";
+    $("quizScore").textContent = score;
+    $("quizStreak").textContent = streak;
+    $("quizBar").style.width = (Math.min(idx, 10) * 10) + "%";
+  }
+  function showQuestion(){
+    var q = makeQuestion();
+    locked = false;
+    $("quizQ").textContent = q.text;
+    $("quizFeedback").textContent = "Câu " + idx + "/10 — bé chọn đáp án đúng nhé!";
+    var box = $("quizAnswers");
+    box.innerHTML = "";
+    q.options.forEach(function(v, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = v;
+      btn.dataset.value = v;
+      btn.setAttribute("aria-label", "Đáp án " + (i + 1) + ": " + v);
+      btn.addEventListener("click", function(){ choose(btn, v); });
+      box.appendChild(btn);
+    });
+    stats();
+  }
+  function choose(btn, v){
+    if (locked || !playing) return;
+    locked = true;
+    var buttons = $("quizAnswers").querySelectorAll("button");
+    buttons.forEach(function(b){
+      b.disabled = true;
+      if (Number(b.dataset.value) === answer) b.classList.add("correct");
+    });
+    if (v === answer){
+      correct++; streak++;
+      var gain = 10 + Math.min(10, (streak - 1) * 2);
+      score += gain;
+      $("quizFeedback").textContent = "Đúng rồi! +" + gain + " điểm" +
+        (streak >= 3 ? " — chuỗi " + streak + " câu đúng liên tiếp!" : ".");
+      SFX.match();
+    } else {
+      streak = 0;
+      btn.classList.add("wrong");
+      $("quizFeedback").textContent = "Chưa đúng. Đáp án đúng là " + answer + " — câu sau gỡ lại nhé!";
+      SFX.wrong();
+    }
+    stats();
+    nextTimer = setTimeout(function(){
+      if (!playing) return;
+      if (idx >= 10) finish();
+      else { idx++; showQuestion(); }
+    }, 1250);
+  }
+  function finish(){
+    playing = false;
+    timer.stop();
+    $("quizQ").textContent = "Hoàn thành quiz!";
+    $("quizAnswers").innerHTML = "";
+    $("quizFeedback").textContent = "Bé trả lời đúng " + correct + "/10 câu.";
+    var win = correct >= 6;
+    var banner = $("quizEnd");
+    banner.classList.toggle("lose", !win);
+    $("quizEndTitle").textContent =
+      correct === 10 ? "Điểm tuyệt đối! Nhà toán học nhí!" :
+      correct >= 8 ? "Xuất sắc! Bé tính rất nhanh!" :
+      win ? "Thắng rồi! Bé làm tốt lắm!" : "Chưa qua mốc 6 câu đúng.";
+    $("quizEndDetail").textContent = "Bé đúng " + correct + "/10 câu, đạt " + score + " điểm trong " +
+      fmtTime(timer.seconds()) + ". " + (win ? "Thử quiz mới để phá kỷ lục nhé!" : "Làm lại một lượt nữa, bé sẽ nhanh hơn ngay!");
+    banner.classList.add("show");
+    $("quizStart").textContent = "▶ Bắt đầu làm quiz";
+    if (win){ SFX.win(); confetti($("quizCard")); } else SFX.wrong();
+    stats();
+  }
+  function start(){
+    if (nextTimer) clearTimeout(nextTimer);
+    idx = 1; score = 0; streak = 0; correct = 0; playing = true;
+    timer.reset(); timer.start();
+    $("quizEnd").classList.remove("show");
+    $("quizStart").textContent = "↻ Làm quiz mới";
+    showQuestion();
+  }
+  $("quizStart").addEventListener("click", start);
+  $("quizAgain").addEventListener("click", start);
+  document.addEventListener("keydown", function(e){
+    if (!$("game-quiz").contains(document.activeElement)) return;
+    var n = Number(e.key);
+    if (n >= 1 && n <= 4){
+      var btn = $("quizAnswers").querySelectorAll("button")[n - 1];
+      if (btn && !btn.disabled) choose(btn, Number(btn.dataset.value));
+    }
+  });
+  stats();
+})();
+
+/* ================= Game 10: Garden ================= */
+(function(){
+  var cv = $("gardenCanvas"), ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height, GARDEN_R = 118;
+  var LANES = [72, 152, 232, 312];
+  var BUG_COLORS = ["#ef476f", "#7b5ea7", "#ff8c42", "#2ea3f2"];
+  var st = null, raf = null, last = 0;
+  function fresh(){
+    return { mode: "idle", bugs: [], zaps: [], score: 0, lives: 5,
+             spawnIn: 0.5, time: 0, flash: 0 };
+  }
+  function stats(){
+    $("gardenScore").textContent = st.score + "/20";
+    $("gardenLives").textContent = st.lives;
+  }
+  function drawPlant(x, y, alive){
+    ctx.strokeStyle = alive ? "#2e8b57" : "#9aa5a1";
+    ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x, y + 22); ctx.lineTo(x, y - 6); ctx.stroke();
+    ctx.fillStyle = alive ? "#58b368" : "#c3ccc7";
+    ctx.beginPath(); ctx.ellipse(x - 13, y - 12, 15, 8, -0.6, 0, 7); ctx.fill();
+    ctx.fillStyle = alive ? "#3aa76d" : "#aeb8b2";
+    ctx.beginPath(); ctx.ellipse(x + 13, y - 18, 15, 8, 0.6, 0, 7); ctx.fill();
+    if (alive){
+      ctx.fillStyle = "#ef476f";
+      ctx.beginPath(); ctx.arc(x, y - 26, 7, 0, 7); ctx.fill();
+      ctx.fillStyle = "#ffd60a";
+      ctx.beginPath(); ctx.arc(x, y - 26, 3, 0, 7); ctx.fill();
+    }
+  }
+  function drawBug(b){
+    var wig = Math.sin(st.time * 14 + b.seed) * 4;
+    ctx.save(); ctx.translate(b.x, b.y + wig * 0.35);
+    ctx.strokeStyle = "#263238"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    [-16, 0, 16].forEach(function(off){
+      ctx.beginPath(); ctx.moveTo(off, 12); ctx.lineTo(off - 6, 26 + (off === 0 ? -wig : wig)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(off, -12); ctx.lineTo(off - 6, -26 - (off === 0 ? -wig : wig)); ctx.stroke();
+    });
+    ctx.fillStyle = b.color;
+    ctx.beginPath(); ctx.ellipse(4, 0, 30, 21, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.beginPath(); ctx.ellipse(12, -8, 13, 7, -0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(18,49,94,.35)";
+    ctx.beginPath(); ctx.arc(14, 6, 5, 0, 7); ctx.arc(24, -4, 4, 0, 7); ctx.arc(2, 10, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = "#263238";
+    ctx.beginPath(); ctx.arc(-28, 0, 14, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#263238"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(-36, -10); ctx.quadraticCurveTo(-48, -24, -56, -22); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-36, 10); ctx.quadraticCurveTo(-48, 24, -56, 22); ctx.stroke();
+    ctx.fillStyle = "#ffb703";
+    ctx.beginPath(); ctx.arc(-57, -22, 4.5, 0, 7); ctx.arc(-57, 22, 4.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(-33, -5, 4.6, 0, 7); ctx.arc(-33, 6, 4.6, 0, 7); ctx.fill();
+    ctx.fillStyle = "#12315e";
+    ctx.beginPath(); ctx.arc(-35, -5, 2.3, 0, 7); ctx.arc(-35, 6, 2.3, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  function draw(){
+    ctx.fillStyle = "#8fd18b"; ctx.fillRect(0, 0, W, H);
+    LANES.forEach(function(y, i){
+      ctx.fillStyle = i % 2 ? "#7cc46a" : "#86cc76";
+      ctx.fillRect(GARDEN_R, y - 40, W - GARDEN_R, 80);
+      ctx.fillStyle = "rgba(255,255,255,.5)";
+      for (var x = GARDEN_R + 26; x < W; x += 56) ctx.fillRect(x, y - 2, 26, 4);
+      ctx.fillStyle = "rgba(7,58,134,.65)";
+      ctx.font = "800 17px 'Baloo 2',sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("Làn " + (i + 1), W - 62, y - 24);
+    });
+    ctx.fillStyle = st.flash > 0 ? "#e8a0a0" : "#7a5230";
+    ctx.fillRect(0, 0, GARDEN_R, H);
+    ctx.fillStyle = "#5d3d20";
+    for (var r = 0; r < 5; r++) ctx.fillRect(8, 52 + r * 76, GARDEN_R - 16, 10);
+    for (var p = 0; p < 5; p++) drawPlant(59, 40 + p * 76, p < st.lives);
+    ctx.fillStyle = "#b5651d";
+    for (var f = 0; f < 9; f++) ctx.fillRect(GARDEN_R - 5, 8 + f * 46, 10, 34);
+    ctx.fillRect(GARDEN_R - 8, 0, 6, H);
+    st.bugs.forEach(drawBug);
+    st.zaps.forEach(function(z){
+      ctx.strokeStyle = "rgba(255,183,3," + Math.max(0, z.t * 2.4) + ")";
+      ctx.lineWidth = 5; ctx.lineCap = "round";
+      for (var s = 0; s < 6; s++){
+        var ang = s * Math.PI / 3 + 0.4;
+        var rad = 26 + (0.4 - z.t) * 70;
+        ctx.beginPath();
+        ctx.moveTo(z.x + Math.cos(ang) * rad * 0.45, z.y + Math.sin(ang) * rad * 0.45);
+        ctx.lineTo(z.x + Math.cos(ang) * rad, z.y + Math.sin(ang) * rad);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(255,255,255," + Math.max(0, z.t * 2) + ")";
+      ctx.font = "800 22px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("+1", z.x, z.y - 34);
+    });
+    if (st.mode === "idle"){
+      ctx.fillStyle = "rgba(7,58,134,.55)"; rr(ctx, 196, 162, 360, 76, 18); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "800 30px 'Baloo 2',sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Vườn rau đang chờ bé!", 376, 196);
+      ctx.font = "600 19px 'Be Vietnam Pro',sans-serif";
+      ctx.fillText("Bấm Bắt đầu bảo vệ ở trên nhé!", 376, 224);
+    }
+  }
+  function end(win){
+    st.mode = "ended";
+    if (raf) cancelAnimationFrame(raf); raf = null;
+    var banner = $("gardenEnd");
+    banner.classList.toggle("lose", !win);
+    $("gardenEndTitle").textContent = win ? "Khu vườn an toàn rồi!" : "Sâu ăn hết vườn mất rồi!";
+    $("gardenEndDetail").textContent = win
+      ? "Bé đuổi đủ 20 con sâu và giữ được " + st.lives + "/5 cây. Người bảo vệ vườn xuất sắc!"
+      : "Bé đuổi được " + st.score + "/20 con sâu. Mẹo nhỏ: ưu tiên con sâu gần vườn nhất trước nhé!";
+    banner.classList.add("show");
+    $("gardenStart").textContent = "▶ Bắt đầu bảo vệ";
+    if (win){ SFX.win(); confetti($("gardenCard")); } else SFX.wrong();
+    stats(); draw();
+  }
+  function frame(ts){
+    if (st.mode !== "running") return;
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+    last = ts; st.time += dt;
+    if (st.flash > 0) st.flash -= dt;
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0){
+      var lane = Math.floor(Math.random() * 4);
+      st.bugs.push({
+        x: W + 56, y: LANES[lane], lane: lane,
+        speed: 46 + st.score * 2.6 + Math.random() * 22,
+        color: BUG_COLORS[lane], seed: Math.random() * 10
+      });
+      st.spawnIn = Math.max(0.58, 1.18 - st.score * 0.028) * (0.75 + Math.random() * 0.55);
+    }
+    for (var i = st.bugs.length - 1; i >= 0; i--){
+      var b = st.bugs[i];
+      b.x -= b.speed * dt;
+      if (b.x < GARDEN_R + 26){
+        st.bugs.splice(i, 1);
+        st.lives--; st.flash = 0.4;
+        SFX.hit(); stats();
+        if (st.lives <= 0){ draw(); end(false); return; }
+      }
+    }
+    st.zaps.forEach(function(z){ z.t -= dt; });
+    st.zaps = st.zaps.filter(function(z){ return z.t > 0; });
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function zapBug(bug){
+    var idx = st.bugs.indexOf(bug);
+    if (idx === -1) return;
+    st.bugs.splice(idx, 1);
+    st.zaps.push({ x: bug.x, y: bug.y, t: 0.4 });
+    st.score++;
+    SFX.zap(); stats();
+    if (st.score >= 20){ draw(); end(true); }
+  }
+  function start(){
+    if (raf) cancelAnimationFrame(raf);
+    st = fresh(); st.mode = "running";
+    $("gardenEnd").classList.remove("show");
+    $("gardenStart").textContent = "↻ Bảo vệ lại từ đầu";
+    stats(); last = performance.now();
+    raf = requestAnimationFrame(frame);
+    cv.focus({ preventScroll: true });
+  }
+  st = fresh(); stats(); draw();
+  $("gardenStart").addEventListener("click", start);
+  $("gardenAgain").addEventListener("click", start);
+  cv.addEventListener("pointerdown", function(e){
+    if (st.mode !== "running") return;
+    var p = canvasPoint(cv, e);
+    var best = null, bestDist = 52;
+    st.bugs.forEach(function(b){
+      var d = Math.hypot(b.x - p.x, b.y - p.y);
+      if (d < bestDist){ bestDist = d; best = b; }
+    });
+    if (best) zapBug(best);
+  });
+  document.addEventListener("keydown", function(e){
+    if (!$("game-garden").contains(document.activeElement)) return;
+    var n = Number(e.key);
+    if (n >= 1 && n <= 4 && st.mode === "running"){
+      var inLane = st.bugs.filter(function(b){ return b.lane === n - 1; });
+      if (inLane.length){
+        inLane.sort(function(a, b){ return a.x - b.x; });
+        zapBug(inLane[0]);
+      }
+    }
+  });
+})();
+
+/* ================= pick exactly 3 of 10 ================= */
+var GAME_NAMES = {
+  memory: "Lật thẻ trí nhớ",
+  maze: "Mê cung về đích",
+  puzzle: "Ghép hình puzzle",
+  race: "Đua xe né vật cản",
+  penalty: "Sút penalty",
+  jump: "Nhảy ăn xu",
+  fruit: "Hứng trái cây",
+  whack: "Đập chuột",
+  quiz: "Quiz toán nhanh",
+  garden: "Bảo vệ khu vườn"
+};
+var PICKED_GAMES = [];
+function renderPicks(message, isOk){
+  var n = PICKED_GAMES.length;
+  $("selCount").textContent = n + "/3";
+  $("navPickCount").textContent = n + "/3";
+  $("navPickCountShort").textContent = n + "/3";
+  $("ctaPickCount").textContent = n + "/3 game";
+  var chips = $("selChips");
+  chips.innerHTML = "";
+  if (n === 0){
+    chips.innerHTML = '<span class="sel-empty">Chưa chọn game nào — bé thích game nào nhất?</span>';
+  } else {
+    PICKED_GAMES.forEach(function(id, i){
+      var chip = document.createElement("span");
+      chip.className = "sel-chip";
+      chip.innerHTML = (i + 1) + ". " + GAME_NAMES[id] +
+        ' <button type="button" aria-label="Bỏ chọn ' + GAME_NAMES[id] + '">✕</button>';
+      chip.querySelector("button").addEventListener("click", function(){ togglePick(id); });
+      chips.appendChild(chip);
+    });
+  }
+  document.querySelectorAll(".lib-card").forEach(function(card){
+    card.classList.toggle("picked", PICKED_GAMES.indexOf(card.dataset.game) !== -1);
+  });
+  document.querySelectorAll("[data-pick]").forEach(function(btn){
+    var picked = PICKED_GAMES.indexOf(btn.dataset.pick) !== -1;
+    var inLibrary = !!btn.closest(".lib-card");
+    btn.setAttribute("aria-pressed", String(picked));
+    btn.textContent = picked
+      ? (inLibrary ? "✓ Đã chọn" : "✓ Đã chọn học game này")
+      : (inLibrary ? "＋ Chọn học" : "＋ Chọn học game này");
+  });
+  var msg = $("selMsg");
+  if (message){
+    msg.textContent = message;
+    msg.classList.toggle("ok", !!isOk);
+  } else if (n === 3){
+    msg.textContent = "Đủ 3 game rồi! Phụ huynh bấm “Tới phần đăng ký” để sao chép tin nhắn đăng ký nhé.";
+    msg.classList.add("ok");
+  } else if (n > 0){
+    msg.textContent = "Còn chọn thêm " + (3 - n) + " game nữa là đủ 3 game để học.";
+    msg.classList.remove("ok");
+  } else {
+    msg.textContent = "";
+    msg.classList.remove("ok");
+  }
+  var listText = PICKED_GAMES.map(function(id, i){ return (i + 1) + ") " + GAME_NAMES[id]; }).join("; ");
+  if (n === 3){
+    $("copyText").textContent = "GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi. " +
+      "Bé chọn học 3 game: " + listText + ".";
+  } else if (n > 0){
+    $("copyText").textContent = "GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi. " +
+      "Bé đã chọn " + n + "/3 game: " + listText + " (hãy chọn thêm " + (3 - n) + " game nữa).";
+  } else {
+    $("copyText").textContent = "GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi. " +
+      "Bé chọn học 3 game: (hãy chọn đủ 3 game trong thư viện 10 game mẫu).";
+  }
+}
+function togglePick(id, sourceBtn){
+  var at = PICKED_GAMES.indexOf(id);
+  if (at !== -1){
+    PICKED_GAMES.splice(at, 1);
+    SFX.flip();
+    renderPicks("Đã bỏ chọn “" + GAME_NAMES[id] + "”. Bé có thể chọn game khác thay vào.");
+    return;
+  }
+  if (PICKED_GAMES.length >= 3){
+    SFX.wrong();
+    renderPicks("Đã đủ 3 game rồi! Muốn chọn “" + GAME_NAMES[id] +
+      "” thì bé bỏ chọn một game đã chọn trước nhé.");
+    if (sourceBtn){
+      var original = sourceBtn.textContent;
+      sourceBtn.textContent = "Đã đủ 3 game!";
+      setTimeout(function(){ renderPicks($("selMsg").textContent); }, 1400);
+    }
+    return;
+  }
+  PICKED_GAMES.push(id);
+  SFX.match();
+  renderPicks();
+}
+document.querySelectorAll("[data-pick]").forEach(function(btn){
+  btn.addEventListener("click", function(){ togglePick(btn.dataset.pick, btn); });
+});
+renderPicks();
+
 /* ================= copy message ================= */
 $("copyBtn").addEventListener("click", function(){
+  if (PICKED_GAMES.length < 3){
+    $("copyFeedback").textContent = "Bé mới chọn " + PICKED_GAMES.length + "/3 game. Phụ huynh cho bé chọn đủ 3 game trong thư viện 10 game mẫu ở trên rồi sao chép tin nhắn đăng ký nhé!";
+    SFX.wrong();
+    $("thu-vien").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    return;
+  }
   var text = $("copyText").textContent.trim();
   function done(){
-    $("copyFeedback").textContent = "Đã sao chép! Phụ huynh dán vào tin nhắn, điền tuổi và lớp của bé rồi gửi cho thầy nhé.";
+    $("copyFeedback").textContent = "Đã sao chép tin nhắn đăng ký kèm tên 3 game bé chọn! Phụ huynh dán vào tin nhắn, điền tuổi và lớp của bé rồi gửi cho thầy nhé.";
     SFX.match();
   }
   function fallback(){

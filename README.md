@@ -1,12 +1,12 @@
 # 10 Game Mẫu Cho Bé 9–12 Tuổi
 
-Trang giới thiệu và chơi thử 10 game mẫu. Học viên chọn 3 game muốn học trong khóa 6 buổi:
+Trang giới thiệu và chơi thử 10 game mẫu, mỗi game có 10 màn chơi. Học viên chọn 3 game muốn học trong khóa 6 buổi:
 
 1. Lật thẻ trí nhớ
 2. Mê cung về đích
 3. Ghép hình puzzle
 4. Đua xe né vật cản
-5. Sút penalty
+5. Rắn săn táo
 6. Nhảy ăn xu
 7. Hứng trái cây
 8. Đập chuột

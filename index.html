@@ -271,6 +271,41 @@
   .tray-empty{grid-column:1/-1;text-align:center;color:#b07a2e;font-weight:600;padding:18px 6px}
   .toggle-row{display:flex;gap:10px;flex-wrap:wrap}
 
+  /* ---------- LuBo Cube feature ---------- */
+  .lubo-feature{position:relative;overflow:hidden;margin:44px 0 4px;border-radius:28px;color:#fff;
+    background:
+      radial-gradient(circle at 88% 12%,rgba(255,183,3,.28),transparent 17rem),
+      radial-gradient(circle at 8% 96%,rgba(46,211,183,.24),transparent 20rem),
+      linear-gradient(128deg,#071d45 0%,#0b3d7d 54%,#087f8c 118%);
+    box-shadow:0 22px 44px rgba(7,45,105,.24)}
+  .lubo-feature::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+    background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.55) 34px 35px,transparent 35px 70px)}
+  .lubo-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
+    gap:28px;align-items:center;padding:clamp(26px,4.5vw,44px)}
+  .lubo-copy{min-width:0}
+  .lubo-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);font-weight:700;font-size:.92rem}
+  .lubo-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
+  .lubo-copy h2{margin:16px 0 12px;font-size:clamp(2rem,4.6vw,3.15rem);line-height:1.12;color:#fff}
+  .lubo-copy h2 span{color:var(--yellow)}
+  .lubo-copy>p{margin:0;color:#e6f2ff;font-size:clamp(1rem,1.8vw,1.12rem);line-height:1.7;max-width:36rem}
+  .lubo-points{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+  .lubo-points span{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);font-weight:700;font-size:.94rem}
+  .lubo-points b{color:#ffe1b8}
+  .lubo-note{margin:0 0 22px;padding:14px 16px;border-radius:16px;background:rgba(3,24,64,.34);
+    border:1px solid rgba(255,255,255,.24);color:#dceeff;line-height:1.65}
+  .lubo-note b{color:#fff}
+  .lubo-play{min-height:54px;padding:14px 26px;font-size:1.05rem}
+  .lubo-play svg{width:20px;height:20px;flex:none}
+  .lubo-visual{position:relative;min-width:0;text-align:center}
+  .lubo-visual svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;filter:drop-shadow(0 24px 28px rgba(2,18,48,.34))}
+  .lubo-levels{position:absolute;right:4%;bottom:5%;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;
+    background:linear-gradient(160deg,#ffb703,#ff7a1a);color:#fff;border:4px solid rgba(255,255,255,.85);
+    box-shadow:0 14px 28px rgba(3,24,64,.36);transform:rotate(5deg);line-height:1.05;text-align:center}
+  .lubo-levels b{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:2rem;font-weight:800}
+  .lubo-levels small{font-weight:800;font-size:.82rem}
+
   /* ---------- Roadmap + CTA ---------- */
   .roadmap{margin:44px 0 8px}
   .roadmap h2,.cta h2{font-size:clamp(1.5rem,3.6vw,2rem);color:var(--blue-deep);margin:0 0 6px}
@@ -376,6 +411,8 @@
     .maze-layout,.puzzle-layout{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .info-strip{grid-template-columns:repeat(2,1fr);margin-top:22px}
+    .lubo-inner{grid-template-columns:1fr;gap:18px}
+    .lubo-visual{width:min(100%,460px);margin:0 auto}
   }
   @media (max-width:520px){
     .wrap{padding:0 14px}
@@ -409,6 +446,14 @@
     .quiz-answers button{font-size:1.25rem;padding:13px 6px}
     .ctl-btn{width:62px;height:62px}
     .ctl-wide{width:auto;padding:0 34px}
+    .lubo-feature{border-radius:24px;margin-top:36px}
+    .lubo-inner{padding:26px 19px 30px}
+    .lubo-copy h2{font-size:1.92rem}
+    .lubo-points{gap:7px}
+    .lubo-points span{font-size:.9rem;padding:7px 10px}
+    .lubo-play{width:100%}
+    .lubo-levels{width:82px;height:82px;right:1%;bottom:2%}
+    .lubo-levels b{font-size:1.7rem}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -1101,6 +1146,67 @@
         <div class="star">★</div>
         <div class="msg"><b id="gardenEndTitle"></b><span id="gardenEndDetail"></span></div>
         <button class="btn btn-orange btn-sm" id="gardenAgain" type="button">Bảo vệ lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LuBo Cube: game thầy tự làm ===== -->
+  <section class="lubo-feature" aria-labelledby="lubo-title">
+    <div class="lubo-inner">
+      <div class="lubo-copy">
+        <span class="lubo-badge">Sản phẩm thật do thầy tự làm</span>
+        <h2 id="lubo-title">Game thầy tự làm: <span>LuBo Cube</span></h2>
+        <p>Game giải đố mũi tên 3D rèn tư duy không gian. Bé xoay khối lập phương, quan sát hướng đi của từng mũi tên và gỡ hết mũi tên để qua màn.</p>
+        <div class="lubo-points" aria-label="Điểm nổi bật của LuBo Cube">
+          <span><b>70</b> màn chơi</span>
+          <span>Xoay khối <b>3D</b></span>
+          <span>Rèn <b>tư duy không gian</b></span>
+        </div>
+        <p class="lubo-note"><b>Lưu ý:</b> LuBo Cube là game giới thiệu năng lực của thầy, không tính vào 10 game mẫu và không nằm trong phần chọn đúng 3 game để học.</p>
+        <a class="btn btn-orange lubo-play" href="https://lubomusic-source.github.io/lubo-cube/" target="_blank" rel="noopener" aria-label="Chơi thử LuBo Cube trong tab mới">
+          Chơi thử LuBo Cube
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </div>
+      <div class="lubo-visual" aria-hidden="true">
+        <svg viewBox="0 0 440 360" role="img">
+          <defs>
+            <linearGradient id="luboTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8ff0dc"/><stop offset="1" stop-color="#20b7cf"/>
+            </linearGradient>
+            <linearGradient id="luboLeft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#43b6f7"/><stop offset="1" stop-color="#0a56c4"/>
+            </linearGradient>
+            <linearGradient id="luboRight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0fa3a3"/><stop offset="1" stop-color="#073a86"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="220" cy="190" rx="194" ry="74" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" transform="rotate(-12 220 190)"/>
+          <circle cx="54" cy="76" r="6" fill="#ffb703"/>
+          <circle cx="392" cy="92" r="5" fill="#8ff0dc"/>
+          <circle cx="374" cy="292" r="7" fill="#ff8c42"/>
+          <path d="M62 282v24M50 294h24" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+          <g stroke="rgba(255,255,255,.62)" stroke-width="3" stroke-linejoin="round">
+            <polygon points="220,42 345,114 220,186 95,114" fill="url(#luboTop)"/>
+            <polygon points="95,114 220,186 220,330 95,258" fill="url(#luboLeft)"/>
+            <polygon points="220,186 345,114 345,258 220,330" fill="url(#luboRight)"/>
+          </g>
+          <g fill="none" stroke="rgba(255,255,255,.34)" stroke-width="3">
+            <path d="M137 90 262 162M179 66 304 138M303 90 178 162M261 66 136 138"/>
+            <path d="M137 138v144M179 162v144M95 162l125 72M95 210l125 72"/>
+            <path d="M261 162v144M303 138v144M345 162l-125 72M345 210l-125 72"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M174 126 248 84" stroke="#fff" stroke-width="14"/>
+            <path d="M190 218 134 250" stroke="#ffd60a" stroke-width="14"/>
+            <path d="M250 218 306 250" stroke="#ff8c42" stroke-width="14"/>
+          </g>
+          <polygon points="272,70 240,69 253,97" fill="#fff"/>
+          <polygon points="111,263 141,267 137,237" fill="#ffd60a"/>
+          <polygon points="329,263 299,267 303,237" fill="#ff8c42"/>
+          <circle cx="220" cy="186" r="10" fill="#fff" stroke="#ffb703" stroke-width="5"/>
+        </svg>
+        <div class="lubo-levels"><span><b>70</b><br/><small>màn chơi</small></span></div>
       </div>
     </div>
   </section>

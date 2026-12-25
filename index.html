@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>3 Game Mẫu Cho Bé 9–12 Tuổi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#0a56c4; --blue-deep:#073a86; --sky:#2ea3f2; --sky-soft:#e8f4ff;
+    --orange:#ff7a1a; --orange-deep:#e85d04; --yellow:#ffb703;
+    --ink:#12315e; --muted:#4a648c; --line:#cfe5fb; --white:#fff;
+    --good:#0e9f6e;
+    --radius:22px;
+    --shadow:0 14px 34px rgba(10,70,150,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(46,163,242,.16), transparent 34rem),
+      radial-gradient(circle at 96% 22%, rgba(255,183,3,.14), transparent 30rem),
+      #f2f8ff;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,.font-display{font-family:"Baloo 2","Be Vietnam Pro",sans-serif}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue) 52%,var(--sky) 115%);
+  }
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}
+  .hero::before{width:340px;height:340px;right:-110px;top:-150px}
+  .hero::after{width:210px;height:210px;left:-80px;bottom:-120px}
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:44px 0 40px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:7px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+  .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow)}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:16px 0 12px;font-weight:800}
+  .hero h1 .hl{color:var(--yellow)}
+  .hero p.lead{font-size:clamp(1rem,2vw,1.14rem);line-height:1.65;margin:0 0 22px;color:#e6f2ff;max-width:34rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+    padding:13px 24px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-orange{background:linear-gradient(180deg,#ff8c2e,var(--orange-deep));color:#fff;box-shadow:0 8px 20px rgba(232,93,4,.4)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .btn-blue{background:linear-gradient(180deg,#1b74e4,var(--blue));color:#fff;box-shadow:0 8px 18px rgba(10,86,196,.35)}
+  .btn-soft{background:var(--sky-soft);color:var(--blue-deep);border:2px solid var(--line)}
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mini-card{background:#fff;border-radius:18px;padding:14px;color:var(--ink);box-shadow:0 16px 30px rgba(4,40,95,.28)}
+  .mini-card:nth-child(1){transform:rotate(-3deg)}
+  .mini-card:nth-child(2){transform:rotate(2.5deg) translateY(14px)}
+  .mini-card:nth-child(3){transform:rotate(2deg)}
+  .mini-card:nth-child(4){transform:rotate(-2.5deg) translateY(14px)}
+  .mini-card .mc-title{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.98rem;margin-top:8px;text-align:center}
+  .mini-card svg{display:block;width:100%;height:auto}
+  .mini-pair{display:flex;gap:8px;justify-content:center}
+  .mini-pair .mp{width:52px;height:66px;border-radius:10px;display:grid;place-items:center}
+  .mini-pair .mp.back{background:linear-gradient(160deg,var(--sky),var(--blue));color:#fff;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:1.7rem;font-weight:800}
+  .mini-pair .mp.face{background:#fff3e2;border:2px solid #ffd9ae}
+  .mini-pair .mp svg{width:40px;height:40px}
+  .mini-course{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(160deg,#ff8c2e,var(--orange-deep));color:#fff;text-align:center}
+  .mini-course .big{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:2rem;font-weight:800;line-height:1}
+  .mini-course .small{font-weight:600;font-size:.92rem}
+
+  /* ---------- Info strip ---------- */
+  .info-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-26px auto 8px;position:relative;z-index:2}
+  .info-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center;box-shadow:var(--shadow)}
+  .info-item .num{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.55rem;color:var(--blue);line-height:1.1}
+  .info-item .num span{color:var(--orange-deep)}
+  .info-item .lbl{color:var(--muted);font-size:.9rem;margin-top:3px;line-height:1.4}
+
+  /* ---------- Sticky nav ---------- */
+  .game-nav{position:sticky;top:0;z-index:50;margin-top:26px;background:rgba(242,248,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .game-nav .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+  .game-nav a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 6px;
+    background:#fff;border:2px solid var(--line);border-radius:999px;color:var(--blue-deep);font-weight:700;
+    text-decoration:none;font-size:.98rem;text-align:center}
+  .game-nav a .n{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;
+    background:var(--orange);color:#fff;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:.95rem}
+  .nav-short{display:none}
+  .sound-btn{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;
+    display:grid;place-items:center;color:var(--blue)}
+  .sound-btn svg{width:22px;height:22px}
+  .sound-btn[aria-pressed="false"]{color:#9db8d8}
+
+  /* ---------- Game sections ---------- */
+  section.game{scroll-margin-top:84px;margin:34px 0}
+  .game-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+    padding:26px;overflow:hidden}
+  .game-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+  .game-num{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.5rem;background:linear-gradient(160deg,#ff8c2e,var(--orange-deep));
+    box-shadow:0 8px 16px rgba(232,93,4,.35)}
+  .game-head h2{margin:2px 0 4px;font-size:clamp(1.45rem,3.4vw,1.9rem);line-height:1.15;color:var(--blue-deep)}
+  .game-head p{margin:0;color:var(--muted);line-height:1.6}
+  .skill-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  .skill{font-size:.88rem;font-weight:600;color:var(--blue-deep);background:var(--sky-soft);
+    border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .skill b{color:var(--orange-deep)}
+  .stats-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+  .stat{display:flex;align-items:baseline;gap:7px;background:#f6faff;border:1px solid var(--line);
+    border-radius:14px;padding:8px 14px}
+  .stat .k{color:var(--muted);font-size:.88rem;font-weight:600}
+  .stat .v{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.2rem;color:var(--blue-deep);min-width:1.4em;text-align:center}
+  .stats-bar .spacer{flex:1}
+  .btn-sm{padding:10px 18px;font-size:.95rem}
+  .win-banner{display:none;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-radius:18px;
+    background:linear-gradient(120deg,var(--blue),var(--sky));color:#fff}
+  .win-banner.show{display:flex;animation:pop .35s ease}
+  .win-banner .star{font-size:1.9rem;color:var(--yellow);line-height:1}
+  .win-banner .msg{flex:1;min-width:200px}
+  .win-banner .msg b{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:1.25rem;display:block}
+  .win-banner .msg span{color:#dceeff}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+  .confetti{position:absolute;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:30}
+
+  /* ---------- Memory ---------- */
+  .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto}
+  .mem-card{position:relative;aspect-ratio:3/3.6;border:0;padding:0;background:transparent;perspective:700px;border-radius:16px}
+  .mem-inner{position:absolute;inset:0;transition:transform .45s cubic-bezier(.4,.1,.3,1.2);transform-style:preserve-3d}
+  .mem-card.flipped .mem-inner{transform:rotateY(180deg)}
+  .mem-face{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .mem-back{background:
+      radial-gradient(circle at 22% 20%,rgba(255,255,255,.35) 0 5px,transparent 6px),
+      radial-gradient(circle at 78% 72%,rgba(255,255,255,.3) 0 5px,transparent 6px),
+      radial-gradient(circle at 70% 18%,rgba(255,255,255,.25) 0 4px,transparent 5px),
+      linear-gradient(155deg,var(--sky),var(--blue) 70%);
+    color:#fff;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:2.2rem;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),0 6px 14px rgba(10,86,196,.28)}
+  .mem-front{transform:rotateY(180deg);border:3px solid var(--line);background:#fff}
+  .mem-front svg{width:72%;height:72%}
+  .mem-card.matched{cursor:default}
+  .mem-card:disabled{opacity:1;color:inherit}
+  .mem-card.matched .mem-front{border-color:var(--good);background:#e9f9f1;box-shadow:0 0 0 3px rgba(14,159,110,.25)}
+  .mem-card:not(.flipped):hover .mem-inner{transform:translateY(-3px)}
+  .mem-card.wrong .mem-inner{animation:wiggle .4s ease}
+  @keyframes wiggle{0%,100%{transform:rotateY(180deg)}25%{transform:rotateY(180deg) translateX(-4px)}75%{transform:rotateY(180deg) translateX(4px)}}
+
+  /* ---------- Maze ---------- */
+  .maze-layout{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:24px;align-items:start}
+  .maze-board{position:relative;width:100%;max-width:520px;margin:0 auto;border-radius:18px;overflow:hidden;
+    border:4px solid var(--blue-deep);background:#eaf5ff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .maze-cells{display:grid;grid-template-columns:repeat(11,1fr)}
+  .cell{aspect-ratio:1;display:grid;place-items:center;position:relative}
+  .cell.wall{background:
+      radial-gradient(circle at 30% 30%,rgba(255,255,255,.18) 0 18%,transparent 19%),
+      linear-gradient(150deg,#1b74e4,var(--blue) 60%,#084aab);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .cell.path{background:#eef7ff}
+  .cell.path.alt{background:#e2f0fe}
+  .cell .coin{width:56%;height:56%;border-radius:50%;display:grid;place-items:center;color:#9a6200;
+    font-size:.8rem;font-weight:800;background:radial-gradient(circle at 35% 32%,#ffe89a,var(--yellow) 62%,#e8930c);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 2px 5px rgba(180,110,0,.4)}
+  .cell .item{width:82%;height:82%}
+  .cell .item svg{width:100%;height:100%;display:block}
+  .cell.goal-cell{background:#fff3df}
+  .maze-player{position:absolute;left:0;top:0;width:calc(100%/11);aspect-ratio:1;z-index:5;
+    transition:transform .16s ease;pointer-events:none;padding:2px}
+  .maze-player svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(7,58,134,.35))}
+  .maze-player.bump svg{animation:bump .25s ease}
+  @keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
+  .maze-side{display:flex;flex-direction:column;gap:14px}
+  .maze-status{background:#fff8ec;border:1.5px solid #ffd9ae;border-radius:14px;padding:12px 16px;
+    font-weight:600;color:#8a4d00;line-height:1.55;min-height:52px;display:flex;align-items:center}
+  .level-row{display:flex;gap:10px;flex-wrap:wrap}
+  .level-btn{border:2px solid var(--line);background:#fff;color:var(--blue-deep);border-radius:999px;
+    padding:10px 20px;font-weight:700}
+  .level-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .dpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:8px;justify-content:center;margin:4px auto 0}
+  .dpad button{border:0;border-radius:18px;background:linear-gradient(180deg,#1b74e4,var(--blue));color:#fff;
+    font-size:1.5rem;display:grid;place-items:center;box-shadow:0 6px 14px rgba(10,86,196,.35)}
+  .dpad button:active{transform:scale(.94);background:linear-gradient(180deg,#ff8c2e,var(--orange-deep))}
+  .dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}
+  .dpad .mid{grid-column:2;grid-row:2;background:var(--sky-soft);box-shadow:none;color:var(--blue);font-size:1.2rem}
+  .dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+  .keys-hint{text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6}
+  kbd{background:#fff;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:7px;
+    padding:1px 8px;font-family:inherit;font-weight:700;color:var(--blue-deep);font-size:.88em}
+
+  /* ---------- Puzzle ---------- */
+  .puzzle-layout{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:24px;align-items:start}
+  .puzzle-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--sky-soft);
+    border:3px dashed #a9cff5;border-radius:18px;padding:10px}
+  .slot{aspect-ratio:1;border-radius:12px;background:#fff;border:2px dashed #bcd9f7;position:relative;overflow:hidden}
+  .slot.drop-ok{border-color:var(--orange);background:#fff3e2}
+  .piece{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#fff;border-radius:10px;overflow:hidden}
+  .piece svg{width:100%;height:100%;display:block;pointer-events:none}
+  .piece.selected{box-shadow:inset 0 0 0 4px var(--orange);z-index:2}
+  .piece.correct{box-shadow:inset 0 0 0 3px var(--good)}
+  .piece .tick{position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--good);
+    color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;pointer-events:none}
+  .piece .num-hint{position:absolute;left:5px;top:5px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;
+    background:rgba(7,58,134,.82);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;pointer-events:none}
+  .puzzle-side{display:flex;flex-direction:column;gap:14px}
+  .preview-row{display:flex;gap:14px;align-items:center}
+  .preview{width:118px;flex:none;border-radius:14px;overflow:hidden;border:3px solid var(--line);background:#fff;padding:0;min-height:0}
+  .preview svg{display:block;width:100%;height:auto}
+  .preview.big{width:min(300px,100%)}
+  .preview-note{color:var(--muted);line-height:1.6;font-size:.95rem}
+  .preview-note b{color:var(--blue-deep)}
+  .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff8ec;border:2px solid #ffd9ae;
+    border-radius:18px;padding:12px;min-height:120px}
+  .tray .tray-piece{position:relative;aspect-ratio:1}
+  .tray-empty{grid-column:1/-1;text-align:center;color:#b07a2e;font-weight:600;padding:18px 6px}
+  .toggle-row{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ---------- Roadmap + CTA ---------- */
+  .roadmap{margin:44px 0 8px}
+  .roadmap h2,.cta h2{font-size:clamp(1.5rem,3.6vw,2rem);color:var(--blue-deep);margin:0 0 6px}
+  .roadmap>p{color:var(--muted);line-height:1.65;margin:0 0 18px;max-width:44rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .step .when{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;color:var(--orange-deep);font-size:1.02rem}
+  .step h3{margin:6px 0 6px;font-size:1.18rem;color:var(--blue-deep)}
+  .step p{margin:0;color:var(--muted);line-height:1.6;font-size:.96rem}
+  .cta{margin:34px 0 48px;border-radius:26px;padding:32px 28px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(130deg,var(--blue-deep),var(--blue) 55%,var(--sky) 120%)}
+  .cta::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+    background:rgba(255,255,255,.10);right:-90px;top:-120px}
+  .cta h2{color:#fff;position:relative;z-index:1}
+  .cta p{position:relative;z-index:1;color:#e6f2ff;line-height:1.7;margin:0 0 18px;max-width:42rem}
+  .cta .msg-box{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+    background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.6);border-radius:16px;padding:14px 16px}
+  .cta .msg-text{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:700;font-size:1.12rem;flex:1;min-width:220px}
+  .copy-feedback{position:relative;z-index:1;margin-top:12px;font-weight:600;color:#ffe1b8;min-height:1.4em}
+  footer{padding:0 0 34px;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6}
+
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;padding:34px 0 44px}
+    .hero-visual{max-width:440px}
+    .maze-layout,.puzzle-layout{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .info-strip{grid-template-columns:repeat(2,1fr);margin-top:22px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 14px}
+    .game-card{padding:20px 16px;border-radius:22px}
+    .memory-grid{gap:9px}
+    .mem-back{font-size:1.7rem}
+    .game-nav a{font-size:.92rem;gap:6px;white-space:nowrap}
+    .nav-full{display:none}
+    .nav-short{display:inline}
+    .game-nav a .n{width:23px;height:23px;font-size:.85rem}
+    .dpad{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px)}
+    .preview{width:96px}
+    .cta{padding:26px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SVG sprite: memory icons + puzzle artwork ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-rocket" viewBox="0 0 64 64">
+      <path d="M32 3c8 7 12 16 12 27l-6 10H26l-6-10c0-11 4-20 12-27z" fill="#2ea3f2"/>
+      <circle cx="32" cy="24" r="7" fill="#fff"/><circle cx="32" cy="24" r="4.5" fill="#0a56c4"/>
+      <path d="M20 32c-6 3-9 9-9 16l11-4zM44 32c6 3 9 9 9 16l-11-4z" fill="#ff7a1a"/>
+      <path d="M27 43h10l-5 15z" fill="#ffb703"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 64 64">
+      <path d="M32 4l8.2 17.6L59 24l-13.8 13 3.6 18.8L32 46.6l-16.8 9.2L18.8 37 5 24l18.8-2.4z" fill="#ffb703" stroke="#e8930c" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="26" cy="30" r="2.4" fill="#7a4d00"/><circle cx="38" cy="30" r="2.4" fill="#7a4d00"/>
+      <path d="M26 37c2 2.4 10 2.4 12 0" fill="none" stroke="#7a4d00" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-fish" viewBox="0 0 64 64">
+      <path d="M6 32c8-12 20-18 32-18 9 0 15 5 20 12-5 7-11 12-20 12C26 38 14 44 6 32z" fill="#ff8c42" transform="rotate(0 32 32)"/>
+      <path d="M8 32L2 18c8 1 13 5 16 10zM8 32L2 46c8-1 13-5 16-10z" fill="#e85d04" transform="translate(4 0)"/>
+      <circle cx="44" cy="27" r="3.4" fill="#12315e"/>
+      <path d="M30 16c3 5 3 27 0 32M40 15c3 6 3 28 0 34" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/>
+      <circle cx="54" cy="12" r="3.5" fill="#bfe3ff"/><circle cx="59" cy="20" r="2.4" fill="#bfe3ff"/>
+    </symbol>
+    <symbol id="icon-balloon" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="24" rx="19" ry="22" fill="#ef476f"/>
+      <ellipse cx="24" cy="15" rx="6" ry="9" fill="#fff" opacity=".45"/>
+      <path d="M28 46h8l-4 6z" fill="#c9184a"/>
+      <path d="M32 52c-4 4 4 6 0 10" fill="none" stroke="#4a648c" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-car" viewBox="0 0 64 64">
+      <path d="M14 34l6-14c1-2.4 3-4 6-4h12c3 0 5 1.6 6 4l6 14z" fill="#2ea3f2"/>
+      <rect x="20" y="20" width="10" height="11" rx="2" fill="#dff3ff"/>
+      <rect x="34" y="20" width="10" height="11" rx="2" fill="#dff3ff"/>
+      <rect x="5" y="33" width="54" height="14" rx="6" fill="#0a56c4"/>
+      <circle cx="13" cy="40" r="3" fill="#ffe89a"/><circle cx="51" cy="40" r="3" fill="#ffe89a"/>
+      <circle cx="18" cy="48" r="7" fill="#12315e"/><circle cx="18" cy="48" r="3.2" fill="#cfe5fb"/>
+      <circle cx="46" cy="48" r="7" fill="#12315e"/><circle cx="46" cy="48" r="3.2" fill="#cfe5fb"/>
+    </symbol>
+    <symbol id="icon-planet" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="17" fill="#7b5ea7"/>
+      <circle cx="25" cy="25" r="4.5" fill="#9a7fc4"/><circle cx="39" cy="38" r="3.4" fill="#9a7fc4"/><circle cx="37" cy="22" r="2.6" fill="#9a7fc4"/>
+      <ellipse cx="32" cy="36" rx="29" ry="8.5" fill="none" stroke="#ffb703" stroke-width="4.5" transform="rotate(-14 32 36)"/>
+    </symbol>
+
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5db9f5"/><stop offset="1" stop-color="#dff3ff"/>
+    </linearGradient>
+    <g id="puzzle-art">
+      <rect width="300" height="300" fill="url(#skyGrad)"/>
+      <!-- sun -->
+      <g stroke="#ffb703" stroke-width="5" stroke-linecap="round">
+        <path d="M52 8v12M14 46h12M24 18l8 8M80 18l-8 8"/>
+      </g>
+      <circle cx="52" cy="46" r="24" fill="#ffd60a" stroke="#ffb703" stroke-width="4"/>
+      <circle cx="44" cy="42" r="3" fill="#7a4d00"/><circle cx="60" cy="42" r="3" fill="#7a4d00"/>
+      <path d="M43 52c3 4 15 4 18 0" fill="none" stroke="#7a4d00" stroke-width="3" stroke-linecap="round"/>
+      <!-- clouds -->
+      <g fill="#ffffff">
+        <ellipse cx="140" cy="44" rx="34" ry="15"/><ellipse cx="162" cy="34" rx="24" ry="14"/>
+        <ellipse cx="98" cy="92" rx="26" ry="11"/><ellipse cx="116" cy="84" rx="18" ry="10"/>
+      </g>
+      <!-- rocket -->
+      <g transform="translate(246 62) rotate(38)">
+        <path d="M0-38c11 10 16 22 16 36l-8 12H-8l-8-12c0-14 5-26 16-36z" fill="#ffffff" stroke="#0a56c4" stroke-width="3"/>
+        <circle cx="0" cy="-10" r="8" fill="#2ea3f2" stroke="#0a56c4" stroke-width="3"/>
+        <path d="M-15 0c-8 4-12 12-12 22l14-5zM15 0c8 4 12 12 12 22l-14-5z" fill="#ff7a1a"/>
+        <path d="M-7 12h14L0 34z" fill="#ffb703"/>
+      </g>
+      <!-- rainbow -->
+      <g fill="none" stroke-width="9" opacity=".55">
+        <path d="M30 205a125 125 0 0 1 240 0" stroke="#ef476f"/>
+        <path d="M44 205a111 111 0 0 1 212 0" stroke="#ffb703"/>
+        <path d="M58 205a97 97 0 0 1 184 0" stroke="#06d6a0"/>
+      </g>
+      <!-- hills & ground -->
+      <ellipse cx="30" cy="252" rx="150" ry="72" fill="#58b368"/>
+      <ellipse cx="282" cy="258" rx="145" ry="78" fill="#3f9d63"/>
+      <rect y="262" width="300" height="38" fill="#7cc46a"/>
+      <!-- house -->
+      <g>
+        <rect x="92" y="182" width="84" height="66" rx="4" fill="#fff6e5" stroke="#d9b380" stroke-width="3"/>
+        <path d="M82 186l52-40 52 40z" fill="#e85d04"/>
+        <rect x="124" y="208" width="22" height="40" rx="9" fill="#0a56c4"/>
+        <circle cx="141" cy="229" r="2.6" fill="#ffd60a"/>
+        <rect x="100" y="196" width="18" height="18" rx="3" fill="#bfe3ff" stroke="#0a56c4" stroke-width="2.5"/>
+        <rect x="152" y="196" width="18" height="18" rx="3" fill="#bfe3ff" stroke="#0a56c4" stroke-width="2.5"/>
+        <rect x="156" y="152" width="13" height="24" fill="#b08968"/>
+      </g>
+      <!-- tree -->
+      <g>
+        <rect x="238" y="206" width="12" height="44" rx="4" fill="#8a5a2b"/>
+        <circle cx="244" cy="182" r="34" fill="#2e8b57"/>
+        <circle cx="220" cy="198" r="22" fill="#3aa76d"/>
+        <circle cx="268" cy="198" r="22" fill="#3aa76d"/>
+        <circle cx="232" cy="176" r="5" fill="#ef476f"/><circle cx="256" cy="190" r="5" fill="#ef476f"/><circle cx="244" cy="162" r="5" fill="#ffd60a"/>
+      </g>
+      <!-- small tree left -->
+      <g>
+        <rect x="38" y="216" width="9" height="32" rx="3" fill="#8a5a2b"/>
+        <circle cx="42" cy="198" r="24" fill="#3aa76d"/>
+        <circle cx="34" cy="192" r="4" fill="#ffd60a"/><circle cx="52" cy="204" r="4" fill="#ef476f"/>
+      </g>
+      <!-- path -->
+      <path d="M126 248h20l26 52H96z" fill="#f2d5a0"/>
+      <!-- pond -->
+      <ellipse cx="52" cy="282" rx="48" ry="15" fill="#2ea3f2"/>
+      <ellipse cx="40" cy="278" rx="16" ry="4.5" fill="#bfe3ff"/>
+      <!-- flowers -->
+      <g>
+        <circle cx="196" cy="276" r="5" fill="#ef476f"/><circle cx="216" cy="288" r="5" fill="#ffd60a"/>
+        <circle cx="252" cy="278" r="5" fill="#ffffff"/><circle cx="278" cy="290" r="5" fill="#ef476f"/>
+        <circle cx="186" cy="292" r="4.5" fill="#ffffff"/><circle cx="104" cy="272" r="4.5" fill="#ef476f"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="hero-badge"><span class="dot"></span> 3 game mẫu chơi thử ngay trên trang này</span>
+      <h1>Con mê game?<br/>Cho con <span class="hl">tự làm game</span> đầu tiên!</h1>
+      <p class="lead">Dành cho bé <b>9–12 tuổi</b> chưa cần biết lập trình. Bé tự kéo thả, tính điểm, tạo cấp độ và sửa lỗi để làm ra 3 game của chính mình — thay vì chỉ chơi game của người khác.</p>
+      <div class="hero-cta">
+        <a class="btn btn-orange" href="#game-memory">Chơi thử 3 game mẫu</a>
+        <a class="btn btn-ghost" href="#dang-ky">Đăng ký khóa 6 buổi</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mini-card">
+        <div class="mini-pair">
+          <div class="mp back">?</div>
+          <div class="mp face"><svg><use href="#icon-rocket"/></svg></div>
+        </div>
+        <div class="mc-title">Lật thẻ trí nhớ</div>
+      </div>
+      <div class="mini-card">
+        <svg viewBox="0 0 100 76">
+          <rect width="100" height="76" rx="8" fill="#eaf5ff"/>
+          <path d="M8 68V14h34v26h26V14h24" fill="none" stroke="#0a56c4" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="8" cy="68" r="7" fill="#ff7a1a"/>
+          <path d="M92 4v16M92 4l12 5-12 5" fill="#ffb703" stroke="#e85d04" stroke-width="2.5"/>
+          <circle cx="42" cy="62" r="5" fill="#ffb703" stroke="#e8930c" stroke-width="2"/>
+        </svg>
+        <div class="mc-title">Mê cung về đích</div>
+      </div>
+      <div class="mini-card">
+        <svg viewBox="0 0 300 190"><use href="#puzzle-art"/></svg>
+        <div class="mc-title">Ghép hình puzzle</div>
+      </div>
+      <div class="mini-card mini-course">
+        <div class="big">6 buổi</div>
+        <div class="small">tự làm 3 game<br/>của chính mình</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="info-strip">
+    <div class="info-item"><div class="num">9–12 <span>tuổi</span></div><div class="lbl">Độ tuổi phù hợp nhất để bắt đầu</div></div>
+    <div class="info-item"><div class="num">6 <span>buổi</span></div><div class="lbl">Mỗi buổi 60–75 phút, học 1 kèm 1 hoặc nhóm nhỏ</div></div>
+    <div class="info-item"><div class="num">3 <span>game</span></div><div class="lbl">Sản phẩm hoàn chỉnh bé tự làm và trình diễn</div></div>
+    <div class="info-item"><div class="num">0 <span>kinh nghiệm</span></div><div class="lbl">Chưa cần biết lập trình, bắt đầu từ kéo thả khối lệnh</div></div>
+  </div>
+</div>
+
+<nav class="game-nav" aria-label="Chọn game mẫu">
+  <div class="wrap">
+    <a href="#game-memory"><span class="n">1</span><span class="nav-full">Lật thẻ trí nhớ</span><span class="nav-short">Lật thẻ</span></a>
+    <a href="#game-maze"><span class="n">2</span><span class="nav-full">Mê cung về đích</span><span class="nav-short">Mê cung</span></a>
+    <a href="#game-puzzle"><span class="n">3</span><span class="nav-full">Ghép hình puzzle</span><span class="nav-short">Puzzle</span></a>
+    <button class="sound-btn" id="soundToggle" aria-pressed="true" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/>
+        <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== Game 1: Memory ===== -->
+  <section class="game" id="game-memory">
+    <div class="game-card" id="memoryCard">
+      <div class="game-head">
+        <div class="game-num">1</div>
+        <div>
+          <h2>Lật thẻ trí nhớ</h2>
+          <p>Bấm vào 2 thẻ để lật. Nếu 2 hình giống nhau, cặp thẻ sẽ ở lại. Tìm đủ <b>6 cặp</b> trong càng ít lượt càng giỏi!</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> biến đếm lượt</span>
+        <span class="skill">Điều kiện “nếu giống nhau thì…”</span>
+        <span class="skill">Đồng hồ đếm thời gian</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Đã tìm</span><span class="v" id="memPairs">0/6</span></div>
+        <div class="stat"><span class="k">Số lượt</span><span class="v" id="memMoves">0</span></div>
+        <div class="stat"><span class="k">Thời gian</span><span class="v" id="memTime">0:00</span></div>
+        <div class="spacer"></div>
+        <button class="btn btn-orange btn-sm" id="memReset" type="button">↻ Chơi lại</button>
+      </div>
+      <div class="memory-grid" id="memoryGrid" role="group" aria-label="Bảng thẻ trí nhớ 12 thẻ"></div>
+      <div class="win-banner" id="memWin" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b>Giỏi quá! Bé đã tìm đủ 6 cặp!</b><span id="memWinDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="memAgain" type="button">Chơi ván mới</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 2: Maze ===== -->
+  <section class="game" id="game-maze">
+    <div class="game-card" id="mazeCard">
+      <div class="game-head">
+        <div class="game-num">2</div>
+        <div>
+          <h2>Mê cung về đích</h2>
+          <p>Đưa bạn robot nhặt <b>chìa khóa vàng</b> để mở cửa, thu thập xu và về đích có lá cờ. Trên máy tính dùng phím mũi tên hoặc WASD, trên điện thoại bấm nút điều hướng.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> di chuyển nhân vật</span>
+        <span class="skill">Va chạm với tường</span>
+        <span class="skill">Nhặt vật phẩm &amp; mở khóa</span>
+        <span class="skill">Đếm bước, tính điểm</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Xu</span><span class="v" id="mazeCoins">0/5</span></div>
+        <div class="stat"><span class="k">Chìa khóa</span><span class="v" id="mazeKey">Chưa có</span></div>
+        <div class="stat"><span class="k">Số bước</span><span class="v" id="mazeSteps">0</span></div>
+        <div class="stat"><span class="k">Thời gian</span><span class="v" id="mazeTime">0:00</span></div>
+        <div class="spacer"></div>
+        <button class="btn btn-orange btn-sm" id="mazeReset" type="button">↻ Chơi lại</button>
+      </div>
+      <div class="maze-layout">
+        <div class="maze-board" id="mazeBoard" tabindex="0" role="application"
+             aria-label="Bảng mê cung. Bấm vào đây rồi dùng phím mũi tên hoặc W A S D để di chuyển robot.">
+          <div class="maze-cells" id="mazeCells"></div>
+          <div class="maze-player" id="mazePlayer" aria-hidden="true"></div>
+        </div>
+        <div class="maze-side">
+          <div class="maze-status" id="mazeStatus" aria-live="polite">Nhặt chìa khóa vàng trước, rồi mới mở được cửa về đích nhé!</div>
+          <div class="level-row" role="group" aria-label="Chọn màn mê cung">
+            <button class="level-btn" id="level1" type="button" aria-pressed="true">Màn 1 · Dễ</button>
+            <button class="level-btn" id="level2" type="button" aria-pressed="false">Màn 2 · Khó hơn</button>
+          </div>
+          <div class="dpad" aria-label="Nút điều hướng">
+            <button class="up" type="button" data-dir="up" aria-label="Đi lên">▲</button>
+            <button class="left" type="button" data-dir="left" aria-label="Đi sang trái">◀</button>
+            <button class="mid" type="button" id="dpadCenter" aria-label="Về vị trí bắt đầu">⌂</button>
+            <button class="right" type="button" data-dir="right" aria-label="Đi sang phải">▶</button>
+            <button class="down" type="button" data-dir="down" aria-label="Đi xuống">▼</button>
+          </div>
+          <p class="keys-hint">Máy tính: bấm vào mê cung rồi dùng <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> hoặc <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.<br/>Điện thoại: bấm nút điều hướng hoặc vuốt ngang trên mê cung.</p>
+        </div>
+      </div>
+      <div class="win-banner" id="mazeWin" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b>Về đích rồi! Robot cảm ơn bé!</b><span id="mazeWinDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="mazeNext" type="button">Chơi màn tiếp theo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Game 3: Puzzle ===== -->
+  <section class="game" id="game-puzzle">
+    <div class="game-card" id="puzzleCard">
+      <div class="game-head">
+        <div class="game-num">3</div>
+        <div>
+          <h2>Ghép hình puzzle</h2>
+          <p>Chạm chọn một mảnh trong khay màu cam rồi chạm vào ô muốn đặt — hoặc kéo thả bằng chuột. Ghép đúng cả <b>9 mảnh</b> để hoàn thành bức tranh.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill"><b>Bé học được:</b> kéo thả vật thể</span>
+        <span class="skill">Tọa độ &amp; vị trí ô lưới</span>
+        <span class="skill">Kiểm tra đúng / sai</span>
+        <span class="skill">Điều kiện thắng game</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><span class="k">Mảnh đúng</span><span class="v" id="puzCorrect">0/9</span></div>
+        <div class="stat"><span class="k">Lượt đặt</span><span class="v" id="puzMoves">0</span></div>
+        <div class="stat"><span class="k">Thời gian</span><span class="v" id="puzTime">0:00</span></div>
+        <div class="spacer"></div>
+        <button class="btn btn-orange btn-sm" id="puzReset" type="button">↻ Xáo trộn &amp; chơi lại</button>
+      </div>
+      <div class="puzzle-layout">
+        <div class="puzzle-board" id="puzzleBoard" aria-label="Bảng ghép hình 3 nhân 3"></div>
+        <div class="puzzle-side">
+          <div class="preview-row">
+            <button class="preview" id="puzzlePreview" type="button" aria-label="Hình mẫu, bấm để phóng to hoặc thu nhỏ">
+              <svg viewBox="0 0 300 300"><use href="#puzzle-art"/></svg>
+            </button>
+            <p class="preview-note"><b>Hình mẫu</b> — bấm vào hình để xem to hơn. Mảnh đặt đúng sẽ có dấu ✓ xanh. Chạm vào mảnh đã đặt để nhấc lên, chạm vào khay để trả mảnh về.</p>
+          </div>
+          <div class="tray" id="puzzleTray" aria-label="Khay chứa các mảnh ghép"></div>
+          <div class="toggle-row">
+            <button class="btn btn-soft btn-sm" id="puzHint" type="button" aria-pressed="false">Hiện số gợi ý</button>
+          </div>
+        </div>
+      </div>
+      <div class="win-banner" id="puzWin" aria-live="polite">
+        <div class="star">★</div>
+        <div class="msg"><b>Hoàn thành bức tranh! Bé ghép rất khéo!</b><span id="puzWinDetail"></span></div>
+        <button class="btn btn-orange btn-sm" id="puzAgain" type="button">Ghép lại từ đầu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Roadmap ===== -->
+  <section class="roadmap">
+    <h2>Trong khóa học, bé sẽ tự làm 3 game này</h2>
+    <p>Khóa học <b>6 buổi, mỗi buổi 60–75 phút</b> cho bé 9–12 tuổi, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé chưa cần biết lập trình — chỉ cần đọc được hướng dẫn, dùng chuột kéo thả và có máy tính để học. Cuối khóa bé tự trình diễn game cho ba mẹ xem.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="when">Buổi 1–2</div>
+        <h3>Game lật thẻ trí nhớ</h3>
+        <p>Làm quen máy tính và kéo thả khối lệnh. Bé tạo thẻ, đếm lượt, đếm thời gian và làm màn hình chúc mừng khi thắng.</p>
+      </div>
+      <div class="step">
+        <div class="when">Buổi 3–4</div>
+        <h3>Game mê cung về đích</h3>
+        <p>Điều khiển nhân vật bằng phím, xử lý va chạm với tường, nhặt xu, mở khóa cửa và tự thiết kế mê cung của riêng mình.</p>
+      </div>
+      <div class="step">
+        <div class="when">Buổi 5–6</div>
+        <h3>Game ghép hình &amp; trình diễn</h3>
+        <p>Kéo thả mảnh ghép, kiểm tra đúng sai, thêm điểm số và cấp độ. Buổi cuối bé sửa lỗi, trang trí và trình diễn sản phẩm cho phụ huynh.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta" id="dang-ky">
+    <h2>Đăng ký khóa làm game cho bé</h2>
+    <p>Khóa học 6 buổi, mỗi buổi 60–75 phút, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé tự làm đủ 3 game — lật thẻ trí nhớ, mê cung về đích và ghép hình puzzle — rồi trình diễn sản phẩm cho ba mẹ vào buổi cuối.</p>
+    <div class="msg-box">
+      <div class="msg-text" id="copyText">GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi.</div>
+      <button class="btn btn-orange" id="copyBtn" type="button">Sao chép tin nhắn</button>
+    </div>
+    <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+    <p style="margin:6px 0 0">Phụ huynh sao chép nội dung trên, điền tuổi và lớp của bé, rồi gửi qua tin nhắn cho thầy để đăng ký và xếp lịch học phù hợp.</p>
+  </section>
+</main>
+
+<footer>
+  3 game mẫu dành cho bé 9–12 tuổi · Chơi được trên máy tính, máy tính bảng và điện thoại<br/>
+  Mục tiêu không phải ép con thành lập trình viên, mà giúp con dùng máy tính để sáng tạo thay vì chỉ giải trí.
+</footer>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+var $ = function(id){ return document.getElementById(id); };
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function fmtTime(sec){
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+function makeTimer(el){
+  var startAt = null, base = 0, iv = null;
+  function render(){ el.textContent = fmtTime(base + (startAt ? Math.floor((Date.now() - startAt) / 1000) : 0)); }
+  return {
+    start: function(){ if (!startAt){ startAt = Date.now(); iv = setInterval(render, 500); render(); } },
+    stop: function(){ if (startAt){ base += Math.floor((Date.now() - startAt) / 1000); startAt = null; clearInterval(iv); render(); } },
+    reset: function(){ base = 0; startAt = null; clearInterval(iv); render(); },
+    seconds: function(){ return base + (startAt ? Math.floor((Date.now() - startAt) / 1000) : 0); }
+  };
+}
+
+/* ================= sound ================= */
+var soundOn = true, audioCtx = null;
+function beep(freq, dur, delay, type){
+  if (!soundOn) return;
+  try{
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + (delay || 0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }catch(e){}
+}
+var SFX = {
+  flip:  function(){ beep(620, .12, 0, "triangle"); },
+  match: function(){ beep(784, .14, 0, "triangle"); beep(1046, .2, .1, "triangle"); },
+  wrong: function(){ beep(220, .18, 0, "sine"); },
+  move:  function(){ beep(440, .06, 0, "triangle"); },
+  coin:  function(){ beep(1318, .12, 0, "square"); beep(1760, .16, .07, "square"); },
+  key:   function(){ beep(880, .12, 0, "triangle"); beep(1174, .18, .1, "triangle"); },
+  bump:  function(){ beep(160, .12, 0, "sine"); },
+  place: function(){ beep(520, .1, 0, "triangle"); },
+  win:   function(){ [523,659,784,1046].forEach(function(f,i){ beep(f, .24, i * .13, "triangle"); }); }
+};
+$("soundToggle").addEventListener("click", function(){
+  soundOn = !soundOn;
+  this.setAttribute("aria-pressed", String(soundOn));
+  this.querySelector(".sound-waves").style.opacity = soundOn ? "1" : "0.25";
+  if (soundOn) SFX.flip();
+});
+
+/* ================= confetti ================= */
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(card){
+  if (reducedMotion || !card) return;
+  var colors = ["#0a56c4", "#2ea3f2", "#ff7a1a", "#ffb703", "#ffffff"];
+  for (var i = 0; i < 42; i++){
+    var p = document.createElement("div");
+    p.className = "confetti";
+    p.style.background = colors[i % colors.length];
+    p.style.left = (8 + Math.random() * 84) + "%";
+    p.style.top = "-16px";
+    card.appendChild(p);
+    var drift = (Math.random() - 0.5) * 160;
+    var fall = card.clientHeight * (0.55 + Math.random() * 0.4);
+    var anim = p.animate([
+      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+      { transform: "translate(" + drift + "px," + fall + "px) rotate(" + (360 + Math.random() * 540) + "deg)", opacity: 0 }
+    ], { duration: 1300 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.4,1)" });
+    (function(el){ anim.onfinish = function(){ el.remove(); }; })(p);
+  }
+}
+
+/* ================= Game 1: Memory ================= */
+var MEM_ICONS = [
+  { id: "rocket",  name: "tên lửa",   bg: "#e8f4ff" },
+  { id: "star",    name: "ngôi sao",  bg: "#fff6da" },
+  { id: "fish",    name: "con cá",    bg: "#e6f7ff" },
+  { id: "balloon", name: "bóng bay",  bg: "#ffeef4" },
+  { id: "car",     name: "ô tô",      bg: "#eaf2ff" },
+  { id: "planet",  name: "hành tinh", bg: "#f1eafd" }
+];
+var memTimer = makeTimer($("memTime"));
+var memState = null;
+
+function memNewGame(){
+  memTimer.reset();
+  $("memWin").classList.remove("show");
+  var deck = shuffle(MEM_ICONS.concat(MEM_ICONS));
+  memState = { open: [], matched: 0, moves: 0, lock: false, started: false };
+  $("memPairs").textContent = "0/6";
+  $("memMoves").textContent = "0";
+  var grid = $("memoryGrid");
+  grid.innerHTML = "";
+  deck.forEach(function(icon, idx){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mem-card";
+    btn.dataset.icon = icon.id;
+    btn.dataset.name = icon.name;
+    btn.setAttribute("aria-label", "Thẻ số " + (idx + 1) + ", chưa lật");
+    btn.innerHTML =
+      '<span class="mem-inner">' +
+        '<span class="mem-face mem-back">?</span>' +
+        '<span class="mem-face mem-front" style="background:' + icon.bg + '">' +
+          '<svg aria-hidden="true"><use href="#icon-' + icon.id + '"/></svg>' +
+        '</span>' +
+      '</span>';
+    btn.addEventListener("click", function(){ memFlip(btn, idx); });
+    grid.appendChild(btn);
+  });
+}
+function memFlip(card, idx){
+  var st = memState;
+  if (st.lock || card.classList.contains("flipped")) return;
+  if (!st.started){ st.started = true; memTimer.start(); }
+  card.classList.add("flipped");
+  card.setAttribute("aria-label", "Thẻ số " + (idx + 1) + ": " + card.dataset.name);
+  SFX.flip();
+  st.open.push(card);
+  if (st.open.length < 2) return;
+  st.moves++;
+  $("memMoves").textContent = st.moves;
+  var a = st.open[0], b = st.open[1];
+  st.open = [];
+  if (a.dataset.icon === b.dataset.icon){
+    a.classList.add("matched"); b.classList.add("matched");
+    a.disabled = true; b.disabled = true;
+    st.matched++;
+    $("memPairs").textContent = st.matched + "/6";
+    SFX.match();
+    if (st.matched === 6){
+      memTimer.stop();
+      $("memWinDetail").textContent =
+        "Bé tìm đủ 6 cặp trong " + st.moves + " lượt và " + fmtTime(memTimer.seconds()) + ". " +
+        (st.moves <= 9 ? "Trí nhớ siêu đỉnh!" : st.moves <= 13 ? "Rất tốt, thử phá kỷ lục ván sau nhé!" : "Chơi lại để tìm nhanh hơn nào!");
+      $("memWin").classList.add("show");
+      SFX.win(); confetti($("memoryCard"));
+    }
+  } else {
+    st.lock = true;
+    a.classList.add("wrong"); b.classList.add("wrong");
+    SFX.wrong();
+    setTimeout(function(){
+      a.classList.remove("flipped", "wrong");
+      b.classList.remove("flipped", "wrong");
+      a.setAttribute("aria-label", "Thẻ chưa lật");
+      b.setAttribute("aria-label", "Thẻ chưa lật");
+      st.lock = false;
+    }, 850);
+  }
+}
+$("memReset").addEventListener("click", memNewGame);
+$("memAgain").addEventListener("click", memNewGame);
+memNewGame();
+
+/* ================= Game 2: Maze ================= */
+var MAZES = [
+  [
+    "###########",
+    "#S#GDC...C#",
+    "#.###.###.#",
+    "#.#...#K#.#",
+    "#.#.###...#",
+    "#.#...#.#C#",
+    "#.###.#...#",
+    "#.....#C..#",
+    "#####.#.###",
+    "#C........#",
+    "###########"
+  ],
+  [
+    "###########",
+    "#S....#..C#",
+    "##.##.#.#.#",
+    "#...#.....#",
+    "#D#.#####.#",
+    "#G#.#...C.#",
+    "###...#####",
+    "#...#.C...#",
+    "#.#######.#",
+    "#...C..KC.#",
+    "###########"
+  ]
+];
+var SVG_KEY = '<svg viewBox="0 0 64 64"><circle cx="22" cy="22" r="13" fill="none" stroke="#e8930c" stroke-width="7"/><path d="M31 31L54 54M46 46l8-8M38 38l7-7" stroke="#e8930c" stroke-width="7" stroke-linecap="round" fill="none"/></svg>';
+var SVG_DOOR_CLOSED = '<svg viewBox="0 0 64 64"><rect x="12" y="4" width="40" height="56" rx="5" fill="#b5651d"/><rect x="19" y="11" width="26" height="20" rx="3" fill="#8a4d12"/><rect x="19" y="37" width="26" height="16" rx="3" fill="#8a4d12"/><circle cx="32" cy="34" r="8" fill="#ffd60a" stroke="#e8930c" stroke-width="3"/><rect x="30" y="34" width="4" height="7" rx="2" fill="#7a4d00"/></svg>';
+var SVG_DOOR_OPEN = '<svg viewBox="0 0 64 64"><rect x="10" y="4" width="44" height="56" rx="5" fill="#fff3df"/><path d="M14 6l20 6v40l-20 6z" fill="#d98a3d"/><circle cx="29" cy="33" r="3.4" fill="#ffd60a"/></svg>';
+var SVG_FLAG = '<svg viewBox="0 0 64 64"><rect x="14" y="6" width="5" height="52" rx="2.5" fill="#8a5a2b"/><path d="M19 8l30 10-30 11z" fill="#ff7a1a"/><path d="M34 12l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fff"/></svg>';
+var SVG_ROBOT = '<svg viewBox="0 0 64 64"><path d="M32 6v8" stroke="#073a86" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="5" fill="#ffb703"/><rect x="10" y="16" width="44" height="38" rx="12" fill="#ff7a1a"/><rect x="4" y="30" width="7" height="14" rx="3.5" fill="#0a56c4"/><rect x="53" y="30" width="7" height="14" rx="3.5" fill="#0a56c4"/><circle cx="23" cy="33" r="5.5" fill="#fff"/><circle cx="41" cy="33" r="5.5" fill="#fff"/><circle cx="23" cy="34" r="2.8" fill="#12315e"/><circle cx="41" cy="34" r="2.8" fill="#12315e"/><path d="M24 45c3 3.4 13 3.4 16 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="16" cy="42" r="3.4" fill="#ffb703" opacity=".85"/><circle cx="48" cy="42" r="3.4" fill="#ffb703" opacity=".85"/></svg>';
+
+var mazeTimer = makeTimer($("mazeTime"));
+var maze = null;
+
+function mazeNewGame(level){
+  mazeTimer.reset();
+  $("mazeWin").classList.remove("show");
+  var rows = MAZES[level];
+  maze = {
+    level: level, rows: rows, w: rows[0].length, h: rows.length,
+    x: 1, y: 1, steps: 0, coins: 0, totalCoins: 0,
+    hasKey: false, doorOpen: false, won: false, started: false, facing: 1
+  };
+  var cellsEl = $("mazeCells");
+  cellsEl.innerHTML = "";
+  for (var y = 0; y < maze.h; y++){
+    for (var x = 0; x < maze.w; x++){
+      var c = rows[y][x];
+      var cell = document.createElement("div");
+      cell.dataset.x = x; cell.dataset.y = y;
+      if (c === "#"){ cell.className = "cell wall"; }
+      else {
+        cell.className = "cell path" + ((x + y) % 2 ? " alt" : "");
+        if (c === "S"){ maze.x = x; maze.y = y; }
+        if (c === "C"){ maze.totalCoins++; cell.innerHTML = '<div class="coin">★</div>'; cell.dataset.item = "coin"; }
+        if (c === "K"){ cell.innerHTML = '<div class="item">' + SVG_KEY + '</div>'; cell.dataset.item = "key"; }
+        if (c === "D"){ cell.innerHTML = '<div class="item">' + SVG_DOOR_CLOSED + '</div>'; cell.dataset.item = "door"; }
+        if (c === "G"){ cell.classList.add("goal-cell"); cell.innerHTML = '<div class="item">' + SVG_FLAG + '</div>'; cell.dataset.item = "goal"; }
+      }
+      cellsEl.appendChild(cell);
+    }
+  }
+  $("mazePlayer").innerHTML = SVG_ROBOT;
+  mazeRenderPlayer();
+  mazeUpdateStats();
+  mazeStatus("Nhặt chìa khóa vàng trước, rồi mới mở được cửa về đích nhé!");
+  $("level1").setAttribute("aria-pressed", String(level === 0));
+  $("level2").setAttribute("aria-pressed", String(level === 1));
+}
+function mazeCellAt(x, y){
+  return $("mazeCells").children[y * maze.w + x];
+}
+function mazeRenderPlayer(){
+  var p = $("mazePlayer");
+  p.style.transform = "translate(" + (maze.x * 100) + "%," + (maze.y * 100) + "%) scaleX(" + maze.facing + ")";
+}
+function mazeUpdateStats(){
+  $("mazeCoins").textContent = maze.coins + "/" + maze.totalCoins;
+  $("mazeKey").textContent = maze.hasKey ? "Đã có ✓" : "Chưa có";
+  $("mazeSteps").textContent = maze.steps;
+}
+function mazeStatus(msg){ $("mazeStatus").textContent = msg; }
+function mazeBump(msg){
+  var p = $("mazePlayer");
+  p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump");
+  SFX.bump();
+  if (msg) mazeStatus(msg);
+}
+function mazeMove(dx, dy){
+  if (!maze || maze.won) return;
+  var nx = maze.x + dx, ny = maze.y + dy;
+  if (nx < 0 || ny < 0 || nx >= maze.w || ny >= maze.h) return;
+  var target = maze.rows[ny][nx];
+  if (target === "#"){ mazeBump("Ối, tường rồi! Thử hướng khác nhé."); return; }
+  if (target === "D" && !maze.hasKey){
+    mazeBump("Cửa đang khóa! Bé cần nhặt chìa khóa vàng trước đã.");
+    return;
+  }
+  if (!maze.started){ maze.started = true; mazeTimer.start(); }
+  if (dx !== 0) maze.facing = dx > 0 ? 1 : -1;
+  maze.x = nx; maze.y = ny; maze.steps++;
+  mazeRenderPlayer();
+  var cell = mazeCellAt(nx, ny);
+  if (target === "C" && cell.dataset.item === "coin"){
+    cell.innerHTML = ""; delete cell.dataset.item;
+    maze.coins++;
+    SFX.coin();
+    mazeStatus("Nhặt được xu rồi! Đã có " + maze.coins + "/" + maze.totalCoins + " xu.");
+  } else if (target === "K" && cell.dataset.item === "key"){
+    cell.innerHTML = ""; delete cell.dataset.item;
+    maze.hasKey = true;
+    SFX.key();
+    mazeStatus("Có chìa khóa vàng rồi! Giờ đi tới cửa để mở khóa về đích.");
+  } else if (target === "D" && !maze.doorOpen){
+    maze.doorOpen = true;
+    cell.innerHTML = '<div class="item">' + SVG_DOOR_OPEN + '</div>';
+    SFX.key();
+    mazeStatus("Cạch! Cửa đã mở. Đích ở ngay phía trước!");
+  } else if (target === "G"){
+    maze.won = true;
+    mazeTimer.stop();
+    mazeUpdateStats();
+    var stars = maze.coins === maze.totalCoins ? "★★★" : maze.coins >= 3 ? "★★" : "★";
+    $("mazeWinDetail").textContent =
+      "Bé về đích sau " + maze.steps + " bước, " + fmtTime(mazeTimer.seconds()) +
+      ", nhặt được " + maze.coins + "/" + maze.totalCoins + " xu. Đánh giá: " + stars;
+    $("mazeNext").textContent = maze.level === 0 ? "Chơi màn 2 khó hơn" : "Chơi lại màn 1";
+    $("mazeWin").classList.add("show");
+    mazeStatus("Về đích rồi! Bé bấm nút bên dưới để chơi tiếp nhé.");
+    SFX.win(); confetti($("mazeCard"));
+    return;
+  } else {
+    SFX.move();
+  }
+  mazeUpdateStats();
+}
+var DIRS = { up: [0,-1], down: [0,1], left: [-1,0], right: [1,0] };
+document.querySelectorAll(".dpad button[data-dir]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var d = DIRS[btn.dataset.dir];
+    mazeMove(d[0], d[1]);
+  });
+});
+$("dpadCenter").addEventListener("click", function(){ mazeNewGame(maze.level); });
+$("mazeReset").addEventListener("click", function(){ mazeNewGame(maze.level); });
+$("level1").addEventListener("click", function(){ mazeNewGame(0); });
+$("level2").addEventListener("click", function(){ mazeNewGame(1); });
+$("mazeNext").addEventListener("click", function(){ mazeNewGame(maze.level === 0 ? 1 : 0); });
+
+document.addEventListener("keydown", function(e){
+  var section = $("game-maze");
+  if (!section.contains(document.activeElement)) return;
+  var k = e.key.toLowerCase();
+  var map = { arrowup:"up", w:"up", arrowdown:"down", s:"down", arrowleft:"left", a:"left", arrowright:"right", d:"right" };
+  if (map[k]){
+    e.preventDefault();
+    var d = DIRS[map[k]];
+    mazeMove(d[0], d[1]);
+  }
+});
+/* swipe (horizontal) on the board */
+(function(){
+  var board = $("mazeBoard"), sx = null, sy = null;
+  board.addEventListener("pointerdown", function(e){ sx = e.clientX; sy = e.clientY; });
+  board.addEventListener("pointerup", function(e){
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    sx = sy = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 26) return;
+    if (Math.abs(dx) > Math.abs(dy)) mazeMove(dx > 0 ? 1 : -1, 0);
+    else mazeMove(0, dy > 0 ? 1 : -1);
+  });
+  board.addEventListener("pointercancel", function(){ sx = sy = null; });
+})();
+mazeNewGame(0);
+
+/* ================= Game 3: Puzzle ================= */
+var puzTimer = makeTimer($("puzTime"));
+var puz = null;
+
+function pieceSVG(id){
+  var col = id % 3, row = Math.floor(id / 3);
+  return '<svg viewBox="' + (col * 100) + ' ' + (row * 100) + ' 100 100" aria-hidden="true"><use href="#puzzle-art"/></svg>';
+}
+function puzNewGame(){
+  puzTimer.reset();
+  $("puzWin").classList.remove("show");
+  puz = {
+    slots: [null,null,null,null,null,null,null,null,null],
+    tray: shuffle([0,1,2,3,4,5,6,7,8]),
+    selected: null, moves: 0, started: false, won: false,
+    showNums: puz ? puz.showNums : false
+  };
+  puzRender();
+}
+function puzCorrectCount(){
+  var n = 0;
+  for (var i = 0; i < 9; i++) if (puz.slots[i] === i) n++;
+  return n;
+}
+function makePieceEl(id, inSlot){
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "piece";
+  btn.dataset.piece = id;
+  btn.draggable = true;
+  if (puz.selected === id) btn.classList.add("selected");
+  if (inSlot !== null && inSlot === id) btn.classList.add("correct");
+  btn.setAttribute("aria-label", "Mảnh ghép số " + (id + 1) + (inSlot !== null ? ", đang ở ô " + (inSlot + 1) : ", trong khay"));
+  btn.innerHTML = pieceSVG(id) +
+    (puz.showNums ? '<span class="num-hint">' + (id + 1) + '</span>' : '') +
+    (inSlot !== null && inSlot === id ? '<span class="tick">✓</span>' : '');
+  btn.addEventListener("dragstart", function(e){
+    puz.selected = id;
+    e.dataTransfer.setData("text/plain", String(id));
+    e.dataTransfer.effectAllowed = "move";
+  });
+  return btn;
+}
+function puzRender(){
+  var ae = document.activeElement, focusSel = null;
+  if (ae && ae.dataset){
+    if (ae.dataset.slot !== undefined) focusSel = '.slot[data-slot="' + ae.dataset.slot + '"]';
+    else if (ae.classList && ae.classList.contains("piece")) focusSel = '.piece[data-piece="' + ae.dataset.piece + '"]';
+  }
+  var board = $("puzzleBoard");
+  board.innerHTML = "";
+  for (var i = 0; i < 9; i++){
+    var slot = document.createElement("div");
+    slot.className = "slot";
+    slot.dataset.slot = i;
+    slot.tabIndex = 0;
+    slot.setAttribute("role", "button");
+    slot.setAttribute("aria-label", "Ô ghép số " + (i + 1) + (puz.slots[i] !== null ? ", đang có mảnh số " + (puz.slots[i] + 1) : ", đang trống")); 
+    slot.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        puzHandleClick({ target: slot });
+      }
+    });
+    if (puz.slots[i] !== null) slot.appendChild(makePieceEl(puz.slots[i], i));
+    board.appendChild(slot);
+  }
+  var tray = $("puzzleTray");
+  tray.innerHTML = "";
+  if (puz.tray.length === 0){
+    tray.innerHTML = '<div class="tray-empty">Khay trống — tất cả mảnh đã lên bảng!</div>';
+  } else {
+    puz.tray.forEach(function(id){
+      var holder = document.createElement("div");
+      holder.className = "tray-piece";
+      holder.appendChild(makePieceEl(id, null));
+      tray.appendChild(holder);
+    });
+  }
+  $("puzCorrect").textContent = puzCorrectCount() + "/9";
+  $("puzMoves").textContent = puz.moves;
+  if (focusSel){
+    var target = document.querySelector(focusSel);
+    if (target) target.focus({ preventScroll: true });
+  }
+}
+function puzPlace(pieceId, slotIdx){
+  if (puz.won) return;
+  if (!puz.started){ puz.started = true; puzTimer.start(); }
+  var fromSlot = puz.slots.indexOf(pieceId);
+  var occupant = puz.slots[slotIdx];
+  if (fromSlot === slotIdx){ puz.selected = null; puzRender(); return; }
+  if (fromSlot !== -1) puz.slots[fromSlot] = occupant; /* swap */
+  else {
+    puz.tray = puz.tray.filter(function(id){ return id !== pieceId; });
+    if (occupant !== null) puz.tray.push(occupant);
+  }
+  puz.slots[slotIdx] = pieceId;
+  puz.selected = null;
+  puz.moves++;
+  if (pieceId === slotIdx) SFX.match(); else SFX.place();
+  puzRender();
+  if (puzCorrectCount() === 9){
+    puz.won = true;
+    puzTimer.stop();
+    $("puzWinDetail").textContent =
+      "Bé ghép xong trong " + puz.moves + " lượt đặt và " + fmtTime(puzTimer.seconds()) + ". " +
+      (puz.moves <= 12 ? "Quá xuất sắc!" : "Rất kiên nhẫn, giỏi lắm!");
+    $("puzWin").classList.add("show");
+    SFX.win(); confetti($("puzzleCard"));
+  }
+}
+function puzReturnToTray(pieceId){
+  var fromSlot = puz.slots.indexOf(pieceId);
+  if (fromSlot === -1) return;
+  puz.slots[fromSlot] = null;
+  puz.tray.push(pieceId);
+  puz.selected = null;
+  SFX.place();
+  puzRender();
+}
+/* tap / click handling (mouse + touch) */
+function puzHandleClick(e){
+  if (puz.won) return;
+  var pieceEl = e.target.closest(".piece");
+  var slotEl = e.target.closest(".slot");
+  var trayEl = e.target.closest("#puzzleTray");
+  if (pieceEl){
+    var pid = Number(pieceEl.dataset.piece);
+    var pidSlot = puz.slots.indexOf(pid);
+    if (puz.selected === pid){ puz.selected = null; puzRender(); return; }
+    if (puz.selected !== null && pidSlot !== -1){
+      puzPlace(puz.selected, pidSlot); /* tap occupied slot = place/swap */
+      return;
+    }
+    puz.selected = pid;
+    if (!puz.started){ /* selecting alone doesn't start the clock */ }
+    SFX.flip();
+    puzRender();
+    return;
+  }
+  if (slotEl && puz.selected !== null){
+    puzPlace(puz.selected, Number(slotEl.dataset.slot));
+    return;
+  }
+  if (slotEl && puz.selected === null){
+    var occupant = puz.slots[Number(slotEl.dataset.slot)];
+    if (occupant !== null){ puz.selected = occupant; SFX.flip(); puzRender(); }
+    return;
+  }
+  if (trayEl && puz.selected !== null){
+    puzReturnToTray(puz.selected);
+  }
+}
+$("puzzleBoard").addEventListener("click", puzHandleClick);
+$("puzzleTray").addEventListener("click", puzHandleClick);
+/* drag & drop (mouse) */
+document.addEventListener("dragover", function(e){
+  var slot = e.target.closest && e.target.closest(".slot");
+  document.querySelectorAll(".slot.drop-ok").forEach(function(s){ s.classList.remove("drop-ok"); });
+  if (slot){ e.preventDefault(); slot.classList.add("drop-ok"); }
+  else if (e.target.closest && e.target.closest("#puzzleTray")) e.preventDefault();
+});
+document.addEventListener("drop", function(e){
+  var slot = e.target.closest && e.target.closest(".slot");
+  var tray = e.target.closest && e.target.closest("#puzzleTray");
+  document.querySelectorAll(".slot.drop-ok").forEach(function(s){ s.classList.remove("drop-ok"); });
+  if (puz.selected === null) return;
+  if (slot){ e.preventDefault(); puzPlace(puz.selected, Number(slot.dataset.slot)); }
+  else if (tray){ e.preventDefault(); puzReturnToTray(puz.selected); }
+});
+$("puzReset").addEventListener("click", puzNewGame);
+$("puzAgain").addEventListener("click", puzNewGame);
+$("puzHint").addEventListener("click", function(){
+  puz.showNums = !puz.showNums;
+  this.setAttribute("aria-pressed", String(puz.showNums));
+  this.textContent = puz.showNums ? "Ẩn số gợi ý" : "Hiện số gợi ý";
+  puzRender();
+});
+$("puzzlePreview").addEventListener("click", function(){
+  this.classList.toggle("big");
+});
+puzNewGame();
+
+/* ================= copy message ================= */
+$("copyBtn").addEventListener("click", function(){
+  var text = $("copyText").textContent.trim();
+  function done(){
+    $("copyFeedback").textContent = "Đã sao chép! Phụ huynh dán vào tin nhắn, điền tuổi và lớp của bé rồi gửi cho thầy nhé.";
+    SFX.match();
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ $("copyFeedback").textContent = "Chưa sao chép được, phụ huynh bôi đen dòng chữ trên để sao chép thủ công nhé."; }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+});
+</script>
+</body>
+</html>

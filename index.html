@@ -40,7 +40,7 @@
       radial-gradient(circle at 12% 0%, rgba(46,163,242,.16), transparent 34rem),
       radial-gradient(circle at 96% 22%, rgba(255,183,3,.14), transparent 30rem),
       #f2f8ff;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     -webkit-tap-highlight-color:transparent;
   }
   h1,h2,h3,.font-display{font-family:"Baloo 2","Be Vietnam Pro",sans-serif}
@@ -405,6 +405,54 @@
   .quiz-answers button:disabled{opacity:1}
   .quiz-feedback{text-align:center;font-weight:700;min-height:1.6em;margin-top:14px;color:var(--blue-deep)}
 
+  /* ---------- Lead form: floating button + pop-up ---------- */
+  .cta-facts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+  .cta-facts span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);font-weight:700;font-size:.95rem}
+  .cta-facts b{color:#ffe1b8}
+  .cta-open{position:relative;z-index:1;min-height:56px;padding:15px 30px;font-size:1.08rem}
+  .cta-form-note{position:relative;z-index:1;margin:12px 0 20px;color:#dceeff;line-height:1.65}
+  .lead-fab{position:fixed;right:16px;z-index:90;border:0;border-radius:999px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:13px 22px;
+    background:linear-gradient(180deg,#ff8c2e,var(--orange-deep));color:#fff;
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.05rem;
+    box-shadow:0 12px 28px rgba(232,93,4,.45),0 0 0 2px rgba(255,255,255,.7);
+    transition:transform .18s ease,opacity .18s ease}
+  .lead-fab:active{transform:scale(.96)}
+  .lead-fab .fab-dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;
+    box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+  .lead-fab.is-hidden{opacity:0;pointer-events:none;transform:translateY(14px)}
+  .lead-overlay{position:fixed;inset:0;z-index:200;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:rgba(4,26,61,.66);backdrop-filter:blur(3px);
+    padding:14px 12px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .lead-overlay.open{display:block}
+  .lead-panel{width:min(680px,100%);max-width:100%;margin:0 auto;background:#fff;border-radius:24px;
+    overflow:hidden;box-shadow:0 28px 64px rgba(2,18,48,.45);animation:pop .25s ease}
+  .lead-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;
+    padding:18px 20px 14px;color:#fff;
+    background:linear-gradient(130deg,var(--blue-deep),var(--blue) 60%,var(--sky) 125%)}
+  .lead-head-text{flex:1;min-width:0}
+  .lead-head h2{margin:0 0 4px;font-size:1.45rem;line-height:1.2;color:#fff}
+  .lead-head p{margin:0;color:#dceeff;line-height:1.55;font-size:.95rem}
+  .lead-close{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:10px 16px;
+    border:2px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.16);
+    color:#fff;font-weight:800}
+  .lead-close:active{transform:scale(.96)}
+  .lead-picked{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#fff8ec;
+    border:1.5px solid #ffd9ae;color:#8a4d00;line-height:1.6;font-size:.96rem}
+  .lead-picked b{color:var(--blue-deep)}
+  .lead-frame-wrap{position:relative;margin:14px 12px 0;border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;background:#f6faff}
+  .lead-frame{display:block;width:100%;max-width:100%;height:80vh;height:80dvh;border:0;background:#fff}
+  .lead-loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+    padding:24px;color:var(--muted);font-weight:600;line-height:1.65;background:#f6faff}
+  .lead-loading[hidden]{display:none}
+  .lead-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px}
+  .lead-foot .btn{min-height:50px}
+  .lead-foot-note{flex:1;min-width:200px;color:var(--muted);font-size:.92rem;line-height:1.55}
+  body.lead-open{overflow:hidden}
+
   @media (max-width:860px){
     .hero-inner{grid-template-columns:1fr;padding:34px 0 44px}
     .hero-visual{max-width:440px}
@@ -454,6 +502,17 @@
     .lubo-play{width:100%}
     .lubo-levels{width:82px;height:82px;right:1%;bottom:2%}
     .lubo-levels b{font-size:1.7rem}
+    .lead-fab{right:12px;min-height:52px;padding:12px 19px;font-size:1rem}
+    .lead-overlay{padding-left:8px;padding-right:8px}
+    .lead-panel{border-radius:20px}
+    .lead-head{padding:16px 14px 12px}
+    .lead-head h2{font-size:1.28rem}
+    .lead-close{padding:9px 13px}
+    .lead-picked{margin:12px 12px 0}
+    .lead-frame-wrap{margin:12px 8px 0}
+    .lead-foot{padding:14px 12px}
+    .lead-foot .btn{flex:1}
+    .cta-open{width:100%}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -649,7 +708,7 @@
 <div class="wrap">
   <div class="info-strip">
     <div class="info-item"><div class="num">9–12 <span>tuổi</span></div><div class="lbl">Độ tuổi phù hợp nhất để bắt đầu</div></div>
-    <div class="info-item"><div class="num">6 <span>buổi</span></div><div class="lbl">Mỗi buổi 60–75 phút, học 1 kèm 1 hoặc nhóm nhỏ</div></div>
+    <div class="info-item"><div class="num">6 <span>buổi</span></div><div class="lbl">Mỗi buổi 60–75 phút, học 1 kèm 1</div></div>
     <div class="info-item"><div class="num">10 <span>game mẫu</span></div><div class="lbl">Mỗi game 10 màn chơi — bé chơi thử rồi chọn 3 game để tự làm</div></div>
     <div class="info-item"><div class="num">0 <span>kinh nghiệm</span></div><div class="lbl">Chưa cần biết lập trình, bắt đầu từ kéo thả khối lệnh</div></div>
   </div>
@@ -1214,7 +1273,7 @@
   <!-- ===== Roadmap ===== -->
   <section class="roadmap">
     <h2>Khóa 6 buổi: bé tự làm 3 game mình đã chọn</h2>
-    <p>Khóa học <b>6 buổi, mỗi buổi 60–75 phút</b> cho bé 9–12 tuổi, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé chọn 3 game yêu thích trong thư viện 10 game mẫu ở trên; mỗi game học trong 2 buổi, từ bản cơ bản đến thêm điểm số, 10 màn chơi khó dần và trang trí theo ý bé. Bé chưa cần biết lập trình — chỉ cần đọc được hướng dẫn, dùng chuột kéo thả và có máy tính để học. Cuối khóa bé tự trình diễn 3 sản phẩm cho ba mẹ xem.</p>
+    <p>Khóa học <b>6 buổi, mỗi buổi 60–75 phút</b> cho bé 9–12 tuổi, học <b>1 kèm 1</b> online hoặc trực tiếp tại TP.HCM theo lịch trao đổi với phụ huynh. Học phí <b>2.900.000 đồng/6 buổi</b>; khóa học <b>không tổ chức học thử</b> — phụ huynh cho bé chơi thử game mẫu, trao đổi về độ phù hợp rồi đăng ký. Bé chọn 3 game yêu thích trong thư viện 10 game mẫu ở trên; mỗi game học trong 2 buổi, từ bản cơ bản đến thêm điểm số, 10 màn chơi khó dần và trang trí theo ý bé. Bé chưa cần biết lập trình — chỉ cần đọc được hướng dẫn, dùng chuột kéo thả và có máy tính để học. Cuối khóa bé tự trình diễn 3 sản phẩm cho ba mẹ xem.</p>
     <div class="steps">
       <div class="step">
         <div class="when">Buổi 1–2</div>
@@ -1236,14 +1295,21 @@
 
   <!-- ===== CTA ===== -->
   <section class="cta" id="dang-ky">
-    <h2>Đăng ký khóa làm game cho bé</h2>
-    <p>Khóa học 6 buổi, mỗi buổi 60–75 phút, học 1 kèm 1 online hoặc nhóm nhỏ 3–4 bé. Bé chọn <b>3 game yêu thích trong thư viện 10 game mẫu</b>, tự làm cả 3 game đó trong khóa học và trình diễn sản phẩm cho ba mẹ vào buổi cuối. Hiện tại đã chọn: <b id="ctaPickCount">0/3 game</b>.</p>
+    <h2>Đăng ký tư vấn khóa 6 buổi</h2>
+    <p>Khóa học 6 buổi, mỗi buổi 60–75 phút, học <b>1 kèm 1</b> online hoặc trực tiếp tại TP.HCM theo lịch trao đổi với phụ huynh. Bé chọn <b>3 game yêu thích trong thư viện 10 game mẫu</b>, tự làm cả 3 game đó trong khóa học và trình diễn sản phẩm cho ba mẹ vào buổi cuối. Hiện tại đã chọn: <b id="ctaPickCount">0/3 game</b>.</p>
+    <div class="cta-facts" aria-label="Thông tin khóa học">
+      <span>Học phí <b>2.900.000 đồng/6 buổi</b></span>
+      <span>Học <b>1 kèm 1</b></span>
+      <span><b>Không tổ chức học thử</b></span>
+    </div>
+    <button class="btn btn-orange cta-open" type="button" data-open-lead>Đăng ký tư vấn ngay</button>
+    <p class="cta-form-note">Bấm nút trên để mở form đăng ký ngay trên trang này. Phụ huynh điền thông tin của bé, thầy sẽ liên hệ lại để tư vấn lịch học phù hợp.</p>
     <div class="msg-box">
       <div class="msg-text" id="copyText">GAME 9–12 — Bé nhà mình … tuổi, học lớp … Muốn đăng ký khóa làm game 6 buổi. Bé chọn học 3 game: (hãy chọn đủ 3 game trong thư viện 10 game mẫu).</div>
       <button class="btn btn-orange" id="copyBtn" type="button">Sao chép tin nhắn đăng ký</button>
     </div>
     <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
-    <p style="margin:6px 0 0">Phụ huynh chọn đủ 3 game cho bé, sao chép nội dung trên, điền tuổi và lớp của bé, rồi gửi qua <b>Zalo 0909 113 210</b> để đăng ký và xếp lịch học phù hợp. Chưa chọn đủ 3 game? <a href="#thu-vien" style="color:#ffe1b8;font-weight:700">Quay lại thư viện 10 game</a> để chọn tiếp nhé.</p>
+    <p style="margin:6px 0 0">Hoặc phụ huynh chọn đủ 3 game cho bé, sao chép nội dung trên, điền tuổi và lớp của bé, rồi gửi qua <b>Zalo 0909 113 210</b>. Chưa chọn đủ 3 game? <a href="#thu-vien" style="color:#ffe1b8;font-weight:700">Quay lại thư viện 10 game</a> để chọn tiếp nhé.</p>
     <p class="contact-label">Liên hệ trực tiếp:</p>
     <div class="contact-row">
       <a class="contact-btn contact-call" href="tel:+84909113210" aria-label="Gọi điện 0909 113 210">
@@ -1271,6 +1337,35 @@
     <a href="mailto:lubo.official.music@gmail.com?subject=%C4%90%C4%83ng%20k%C3%BD%20kh%C3%B3a%20h%E1%BB%8Dc%20l%C3%A0m%20game%20cho%20b%C3%A9%209%E2%80%9312%20tu%E1%BB%95i">lubo.official.music@gmail.com</a>
   </div>
 </footer>
+
+<!-- ===== Nút nổi + pop-up form đăng ký tư vấn ===== -->
+<button class="lead-fab" id="leadFab" type="button" data-open-lead aria-haspopup="dialog">
+  <span class="fab-dot" aria-hidden="true"></span>Đăng ký tư vấn
+</button>
+
+<div class="lead-overlay" id="leadOverlay" hidden>
+  <div class="lead-panel" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+    <div class="lead-head">
+      <div class="lead-head-text">
+        <h2 id="leadTitle">Đăng ký tư vấn khóa 6 buổi</h2>
+        <p>Học 1 kèm 1 cho bé 9–12 tuổi · Học phí 2.900.000 đồng/6 buổi · Không tổ chức học thử</p>
+      </div>
+      <button class="lead-close" id="leadClose" type="button" aria-label="Đóng form đăng ký">✕ Đóng</button>
+    </div>
+    <p class="lead-picked" id="leadPicked">Phụ huynh điền form bên dưới, thầy sẽ liên hệ lại để tư vấn lịch học phù hợp cho bé.</p>
+    <div class="lead-frame-wrap">
+      <div class="lead-loading" id="leadLoading">Đang tải form đăng ký…<br/>Nếu form không hiện, phụ huynh bấm nút “Mở form đăng ký” ở bên dưới nhé.</div>
+      <iframe class="lead-frame" id="leadFrame" title="Form đăng ký tư vấn khóa học làm game cho bé 9–12 tuổi"
+        data-src="https://docs.google.com/forms/d/e/1FAIpQLSf5btEwta3Dm9TJr_ELpshB6cCTSy8Y0XxQ3SA4GvZsmqVvNA/viewform?embedded=true"
+        loading="lazy"></iframe>
+    </div>
+    <div class="lead-foot">
+      <a class="btn btn-blue" href="https://docs.google.com/forms/d/e/1FAIpQLSf5btEwta3Dm9TJr_ELpshB6cCTSy8Y0XxQ3SA4GvZsmqVvNA/viewform?embedded=true" target="_blank" rel="noopener">Mở form đăng ký</a>
+      <button class="btn btn-soft" id="leadCloseFoot" type="button">Đóng</button>
+      <span class="lead-foot-note">Form không tải được? Bấm “Mở form đăng ký” để mở trong tab mới, hoặc nhắn Zalo 0909 113 210.</span>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -3647,7 +3742,7 @@ function renderPicks(message, isOk){
     msg.textContent = message;
     msg.classList.toggle("ok", !!isOk);
   } else if (n === 3){
-    msg.textContent = "Đủ 3 game rồi! Phụ huynh bấm “Tới phần đăng ký” để sao chép tin nhắn đăng ký nhé.";
+    msg.textContent = "Đủ 3 game rồi! Phụ huynh bấm nút “Đăng ký tư vấn” để điền form đăng ký cho bé nhé.";
     msg.classList.add("ok");
   } else if (n > 0){
     msg.textContent = "Còn chọn thêm " + (3 - n) + " game nữa là đủ 3 game để học.";
@@ -3723,6 +3818,81 @@ $("copyBtn").addEventListener("click", function(){
     navigator.clipboard.writeText(text).then(done, fallback);
   } else fallback();
 });
+
+/* ================= lead form pop-up ================= */
+(function(){
+  var overlay = $("leadOverlay"), frame = $("leadFrame"), loading = $("leadLoading"),
+      fab = $("leadFab"), lastFocus = null, loadTimer = null, frameLoaded = false;
+
+  function pickedNote(){
+    var note = $("leadPicked");
+    if (PICKED_GAMES.length === 3){
+      note.innerHTML = "<b>3 game bé đã chọn:</b> " +
+        PICKED_GAMES.map(function(id, i){ return (i + 1) + ") " + GAME_NAMES[id]; }).join(" · ") +
+        ". Phụ huynh ghi tên 3 game này vào form bên dưới nhé.";
+    } else if (PICKED_GAMES.length > 0){
+      note.innerHTML = "<b>Bé đã chọn " + PICKED_GAMES.length + "/3 game:</b> " +
+        PICKED_GAMES.map(function(id){ return GAME_NAMES[id]; }).join(" · ") +
+        ". Phụ huynh cứ điền form, thầy sẽ tư vấn chọn thêm cho đủ 3 game.";
+    } else {
+      note.textContent = "Phụ huynh điền form bên dưới, thầy sẽ liên hệ lại để tư vấn lịch học phù hợp cho bé.";
+    }
+  }
+  function openLead(trigger){
+    lastFocus = trigger || document.activeElement;
+    pickedNote();
+    overlay.hidden = false;
+    overlay.classList.add("open");
+    overlay.scrollTop = 0;
+    document.body.classList.add("lead-open");
+    fab.classList.add("is-hidden");
+    if (!frame.getAttribute("src")){
+      loading.hidden = false;
+      frame.setAttribute("src", frame.getAttribute("data-src"));
+      loadTimer = setTimeout(function(){
+        if (!frameLoaded){
+          loading.innerHTML = "Form đang tải chậm hoặc chưa tải được.<br/>" +
+            "Phụ huynh bấm nút “Mở form đăng ký” ở bên dưới để mở trong tab mới nhé.";
+        }
+      }, 12000);
+    }
+    $("leadClose").focus({ preventScroll: true });
+  }
+  function closeLead(){
+    overlay.classList.remove("open");
+    overlay.hidden = true;
+    document.body.classList.remove("lead-open");
+    updateFab();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  frame.addEventListener("load", function(){
+    if (!frame.getAttribute("src")) return;
+    frameLoaded = true;
+    if (loadTimer) clearTimeout(loadTimer);
+    loading.hidden = true;
+  });
+  document.querySelectorAll("[data-open-lead]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openLead(btn); });
+  });
+  $("leadClose").addEventListener("click", closeLead);
+  $("leadCloseFoot").addEventListener("click", closeLead);
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeLead(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && overlay.classList.contains("open")) closeLead();
+  });
+
+  /* Ẩn nút nổi khi mục đăng ký cuối trang đang hiện, để không che nội dung */
+  var ctaVisible = false;
+  function updateFab(){
+    fab.classList.toggle("is-hidden", ctaVisible || overlay.classList.contains("open"));
+  }
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      ctaVisible = entries[0].isIntersecting;
+      updateFab();
+    }, { threshold: 0.12 }).observe($("dang-ky"));
+  }
+})();
 </script>
 </body>
 </html>
